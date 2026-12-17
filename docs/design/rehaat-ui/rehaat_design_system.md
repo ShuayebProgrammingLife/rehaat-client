@@ -1,11 +1,11 @@
 ---
-name: "Bechedaw.com Design System"
+name: "ReHaat Design System"
 description: "Warm, trustworthy neighborhood bazaar design system for Bechedaw.com, a verified community buy-and-sell marketplace for pre-owned goods in Bangladesh."
 ---
 
 ## Overview
 
-Bechedaw.com ("sell it" in Bengali) is a community buy-and-sell marketplace for pre-owned goods across Bangladesh—connecting everyday buyers and sellers in Dhaka, Chattogram, Sylhet, and Rajshahi. The interface feels like a **friendly neighborhood bazaar with the safety of a verified platform**: warm, local, trustworthy, and practical.
+ReHaat ("sell it" in Bengali) is a community buy-and-sell marketplace for pre-owned goods across Bangladesh—connecting everyday buyers and sellers in Dhaka, Chattogram, Sylhet, and Rajshahi. The interface feels like a **friendly neighborhood bazaar with the safety of a verified platform**: warm, local, trustworthy, and practical.
 
 - **Design Style:** Warm Editorial Marketplace — crisp white cards resting on a warm cream canvas, anchored by deep bottle green navigation and terracotta primary calls to action.
 - **Do's and Don'ts:**
