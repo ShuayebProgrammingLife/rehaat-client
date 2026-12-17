@@ -1,0 +1,922 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard — ReHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B5D4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3ED',
+        'on-primary-container': '#002018',
+        'accent': '#C2410C',
+        'accent-light': '#FDBA74',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDE8',
+        'on-accent-container': '#390C00',
+        'background': '#FAF6EF',
+        'on-background': '#1B1B18',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1B18',
+        'surface-variant': '#F4F0E9',
+        'on-surface-variant': '#6B675F',
+        'border': '#E7E0D3',
+        'outline': '#6B675F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'condition-new-bg': '#E9F3ED',
+        'condition-new-text': '#0B5D4B',
+        'condition-likenew-bg': '#E0F2FE',
+        'condition-likenew-text': '#0369A1',
+        'condition-used-bg': '#F4F0E9',
+        'condition-used-text': '#484742',
+        'condition-refurb-bg': '#FEF3C7',
+        'condition-refurb-text': '#92400E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* Bechedaw.com Dark Mode Theme (activated via html.dark) */
+html.dark body,
+html.dark .bg-background {
+  background-color: #111210 !important;
+  color: #F4F1EA !important;
+}
+
+html.dark .bg-surface {
+  background-color: #1B1C19 !important;
+}
+
+html.dark .bg-surface-variant {
+  background-color: #252722 !important;
+}
+
+html.dark aside.bg-primary {
+  background-color: #0D3B30 !important;
+}
+
+html.dark .border-border,
+html.dark .divide-border > :not([hidden]) ~ :not([hidden]) {
+  border-color: #31332D !important;
+}
+
+html.dark .text-on-surface,
+html.dark .text-on-background {
+  color: #F4F1EA !important;
+}
+
+html.dark .text-on-surface-variant {
+  color: #B5B0A6 !important;
+}
+
+html.dark .text-primary {
+  color: #4CC9A6 !important;
+}
+
+html.dark .border-primary {
+  border-color: #4CC9A6 !important;
+}
+
+html.dark .bg-primary-container {
+  background-color: #14332B !important;
+}
+
+html.dark .text-on-primary-container {
+  color: #A7F3D0 !important;
+}
+
+html.dark .bg-accent {
+  background-color: #EA580C !important;
+}
+
+html.dark .text-accent {
+  color: #FB923C !important;
+}
+
+html.dark .bg-success-container {
+  background-color: #143322 !important;
+}
+html.dark .text-on-success-container,
+html.dark .text-success {
+  color: #86EFAC !important;
+}
+
+html.dark .bg-warning-container {
+  background-color: #38240D !important;
+}
+html.dark .text-on-warning-container,
+html.dark .text-warning {
+  color: #FBBF24 !important;
+}
+
+html.dark .bg-danger-container {
+  background-color: #3B1518 !important;
+}
+html.dark .text-on-danger-container,
+html.dark .text-danger {
+  color: #FCA5A5 !important;
+}
+
+html.dark .bg-condition-new-bg {
+  background-color: #14332B !important;
+}
+html.dark .text-condition-new-text {
+  color: #6EE7B7 !important;
+}
+
+html.dark .bg-condition-likenew-bg {
+  background-color: #0F2D3D !important;
+}
+html.dark .text-condition-likenew-text {
+  color: #7DD3FC !important;
+}
+
+html.dark .bg-condition-used-bg {
+  background-color: #282924 !important;
+}
+html.dark .text-condition-used-text {
+  color: #D6D3CD !important;
+}
+
+html.dark .bg-condition-refurb-bg {
+  background-color: #38240D !important;
+}
+html.dark .text-condition-refurb-text {
+  color: #FCD34D !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark select,
+html.dark textarea {
+  background-color: #141512 !important;
+  border-color: #353730 !important;
+  color: #F4F1EA !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8E8A80 !important;
+}
+
+/* SVG chart dark mode harmony */
+html.dark svg line[stroke="#E7E0D3"] {
+  stroke: #31332D !important;
+}
+html.dark svg polyline[stroke="#0B5D4B"] {
+  stroke: #4CC9A6 !important;
+}
+html.dark svg polygon[fill="#0B5D4B"] {
+  fill: #4CC9A6 !important;
+}
+html.dark svg circle[stroke="#0B5D4B"] {
+  stroke: #4CC9A6 !important;
+  fill: #1B1C19 !important;
+}
+html.dark svg circle[fill="#0B5D4B"] {
+  fill: #4CC9A6 !important;
+  stroke: #1B1C19 !important;
+}
+html.dark svg text[fill="#6B675F"] {
+  fill: #B5B0A6 !important;
+}
+html.dark svg text[fill="#1B1B18"] {
+  fill: #F4F1EA !important;
+}
+</style>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Green Sidebar (Seller Menu) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-primary text-on-primary p-5 flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-2.5">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#FFFFFF"></rect>
+            <g transform="translate(3.2 3.2) scale(0.8)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M9.5 5L4 10.5V27H8V17H12.2L16.5 23.5V27H20.5V18H24V27H28V5H24V14H20.5V5H16.5V7.8C15.7 6.1 14 5 11.8 5H9.5ZM8 8.8H12.2C13.6 8.8 14.6 9.8 14.6 11.1C14.6 12.4 13.6 13.4 12.2 13.4H8V8.8Z" fill="#0B5D4B"></path>
+              <circle cx="11.3" cy="11.1" r="1.7" fill="#C2410C"></circle>
+            </g>
+          </svg>
+          <span class="font-headline font-bold text-headline-sm tracking-tight" data-design-text-token="headline-sm"><span class="text-on-primary">Re</span><span class="text-accent-light">Haat</span></span>
+        </a>
+
+        <nav aria-label="Seller dashboard navigation" class="flex flex-col gap-1.5">
+          <button type="button" data-sd-tab="overview" class="sd-nav flex items-center gap-3 px-3.5 py-2.5 rounded bg-on-primary/15 text-on-primary font-label text-label-lg text-left cursor-pointer" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </button>
+          <button type="button" data-sd-tab="listings" class="sd-nav flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-lg text-left cursor-pointer" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span>My Listings</span>
+          </button>
+          <button type="button" data-sd-tab="create" class="sd-nav flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-lg text-left cursor-pointer" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_box</span>
+            <span>Create Listing</span>
+          </button>
+          <button type="button" data-sd-tab="sales" class="sd-nav flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-lg text-left cursor-pointer" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+            <span>My Sales</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-on-primary/20 flex items-center gap-3">
+        <img src="images/image_1.png" alt="Tanvir Ahmed" class="w-9 h-9 rounded-full object-cover">
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Tanvir Ahmed</span>
+          <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Verified Seller</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+      <header class="h-16 bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2 font-body text-body-md text-on-surface-variant">
+          <span data-design-text-token="body-md">Seller Dashboard</span>
+          <span>/</span>
+          <span class="text-on-surface" data-design-text-token="body-md">Dhanmondi Tech Finds</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" data-lang-toggle aria-label="Switch language between English and Bangla" aria-pressed="false" title="Switch language (EN / বাংলা)" class="inline-flex items-center p-0.5 rounded-full border border-border bg-background text-label-sm font-label cursor-pointer shrink-0">
+            <span class="lang-pill-en px-2 py-1 rounded-full bg-primary text-on-primary transition-colors">EN</span>
+            <span class="lang-pill-bn px-2 py-1 rounded-full text-on-surface-variant transition-colors">বাংলা</span>
+          </button>
+          <button type="button" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode" class="w-10 h-10 rounded-full border border-border bg-background text-on-surface hover:bg-surface-variant flex items-center justify-center cursor-pointer transition-colors">
+            <span class="material-symbols-outlined text-title-lg theme-icon-moon" aria-hidden="true">dark_mode</span>
+            <span class="material-symbols-outlined text-title-lg theme-icon-sun hidden" aria-hidden="true">light_mode</span>
+          </button>
+          <button type="button" onclick="document.querySelector(&#39;[data-sd-tab=create]&#39;).click();" class="px-4 py-2 min-h-[44px] rounded bg-accent text-on-accent font-label text-label-md cursor-pointer" data-design-text-token="label-md">+ Add Listing</button>
+          <div class="relative">
+            <button type="button" id="sd-notif-btn" aria-label="Notifications (1 unread)" aria-expanded="false" onclick="const d=document.getElementById(&#39;sd-notif-menu&#39;);d.hidden=!d.hidden;this.setAttribute(&#39;aria-expanded&#39;,String(!d.hidden));" class="relative w-10 h-10 rounded-full hover:bg-surface-variant flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">notifications</span>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-accent"></span>
+            </button>
+            <div id="sd-notif-menu" hidden class="absolute right-0 mt-2 w-72 bg-surface border border-border rounded-md shadow-md p-3 z-50 flex flex-col gap-2">
+              <div class="flex items-center justify-between pb-2 border-b border-border">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Notifications</span>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">1 new</span>
+              </div>
+              <div class="p-2 rounded bg-background flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">New order #BDW-8412</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nusrat Jahan paid ৳ 42,120. Ready to ship.</span>
+              </div>
+            </div>
+          </div>
+          <img src="images/image_1.png" alt="Profile" class="w-9 h-9 rounded-full object-cover border border-border">
+        </div>
+      </header>
+
+      <main class="flex-1 p-8 max-w-6xl w-full mx-auto flex flex-col gap-8">
+
+        <!-- VIEW 1: Seller Overview -->
+        <section id="sd-overview" class="sd-panel flex flex-col gap-6">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Seller Overview</h1>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-5 bg-surface border border-border rounded-md shadow-sm flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Listings</span>
+              <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">11 active · 2 pending · 5 sold</span>
+            </div>
+            <div class="p-5 bg-surface border border-border rounded-md shadow-sm flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Orders Received</span>
+              <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">14</span>
+            </div>
+            <div class="p-5 bg-surface border border-border rounded-md shadow-sm flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Revenue</span>
+              <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">৳ 1,42,500</span>
+            </div>
+            <div class="p-5 bg-surface border border-border rounded-md shadow-sm flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Pending Shipments</span>
+              <span class="font-headline text-headline-lg text-warning tabular-nums" data-design-text-token="headline-lg">3</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-surface border border-border rounded-md p-6 shadow-sm flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Monthly Revenue (৳)</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+18.4% vs last mo</span>
+              </div>
+              <svg viewBox="0 0 420 155" class="w-full h-44" aria-label="Monthly revenue line chart">
+                <line x1="15" y1="25" x2="405" y2="25" stroke="#E7E0D3" stroke-dasharray="4,4" stroke-width="1"></line>
+                <line x1="15" y1="65" x2="405" y2="65" stroke="#E7E0D3" stroke-dasharray="4,4" stroke-width="1"></line>
+                <line x1="15" y1="105" x2="405" y2="105" stroke="#E7E0D3" stroke-dasharray="4,4" stroke-width="1"></line>
+                <polygon fill="#0B5D4B" fill-opacity="0.08" points="20,105 95,85 170,90 245,52 320,42 395,22 395,125 20,125"></polygon>
+                <polyline fill="none" stroke="#0B5D4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="20,105 95,85 170,90 245,52 320,42 395,22"></polyline>
+                <circle cx="20" cy="105" r="4.5" fill="#FFFFFF" stroke="#0B5D4B" stroke-width="2.5"></circle>
+                <circle cx="95" cy="85" r="4.5" fill="#FFFFFF" stroke="#0B5D4B" stroke-width="2.5"></circle>
+                <circle cx="170" cy="90" r="4.5" fill="#FFFFFF" stroke="#0B5D4B" stroke-width="2.5"></circle>
+                <circle cx="245" cy="52" r="4.5" fill="#FFFFFF" stroke="#0B5D4B" stroke-width="2.5"></circle>
+                <circle cx="320" cy="42" r="4.5" fill="#FFFFFF" stroke="#0B5D4B" stroke-width="2.5"></circle>
+                <circle cx="395" cy="22" r="5" fill="#0B5D4B" stroke="#FFFFFF" stroke-width="2"></circle>
+                <text x="20" y="145" text-anchor="middle" fill="#6B675F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Jul</text>
+                <text x="95" y="145" text-anchor="middle" fill="#6B675F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Aug</text>
+                <text x="170" y="145" text-anchor="middle" fill="#6B675F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Sep</text>
+                <text x="245" y="145" text-anchor="middle" fill="#6B675F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Oct</text>
+                <text x="320" y="145" text-anchor="middle" fill="#6B675F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Nov</text>
+                <text x="395" y="145" text-anchor="middle" fill="#1B1B18" font-weight="600" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Dec</text>
+              </svg>
+            </div>
+
+            <div class="lg:col-span-5 bg-surface border border-border rounded-md p-6 shadow-sm flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Listing Status</h2>
+              <div class="flex items-center gap-6">
+                <div class="w-28 h-28 rounded-full border-[14px] border-primary flex items-center justify-center font-headline text-headline-md tabular-nums">18</div>
+                <div class="flex flex-col gap-2 font-body text-body-md">
+                  <span class="text-on-surface tabular-nums" data-design-text-token="body-md">Active: 11</span>
+                  <span class="text-warning tabular-nums" data-design-text-token="body-md">Pending: 2</span>
+                  <span class="text-on-surface-variant tabular-nums" data-design-text-token="body-md">Sold: 5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: My Listings -->
+        <section id="sd-listings" hidden class="sd-panel flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">My Listings</h1>
+            <div class="flex items-center gap-3">
+              <input id="sd-listing-search" type="search" placeholder="Search my listings..." class="px-3.5 py-2 min-h-[44px] rounded-md bg-surface border border-border text-body-md">
+              <select id="sd-listing-status" class="px-3.5 py-2 min-h-[44px] rounded-md bg-surface border border-border text-body-md">
+                <option value="all">All Statuses</option>
+                <option value="Approved">Approved</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-border rounded-md overflow-hidden shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-variant border-b border-border">
+                <tr>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Item</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Price</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Status</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Views</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="p-4 flex items-center gap-3">
+                    <img src="images/image_2.png" alt="iPhone 12" class="w-12 h-10 rounded object-cover">
+                    <span class="font-title text-title-md" data-design-text-token="title-md">iPhone 12 128GB</span>
+                  </td>
+                  <td class="p-4 font-title text-title-md tabular-nums" data-design-text-token="title-md">৳ 42,000</td>
+                  <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Approved</span></td>
+                  <td class="p-4 tabular-nums font-body text-body-md" data-design-text-token="body-md">248</td>
+                  <td class="p-4 flex items-center gap-3">
+                    <button type="button" class="text-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Edit</button>
+                    <button type="button" class="text-danger font-label text-label-md cursor-pointer" data-design-text-token="label-md">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-4 flex items-center gap-3">
+                    <img src="images/image_3.png" alt="Sony Alpha" class="w-12 h-10 rounded object-cover">
+                    <span class="font-title text-title-md" data-design-text-token="title-md">Sony Alpha a6000 Kit</span>
+                  </td>
+                  <td class="p-4 font-title text-title-md tabular-nums" data-design-text-token="title-md">৳ 38,000</td>
+                  <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Pending</span></td>
+                  <td class="p-4 tabular-nums font-body text-body-md" data-design-text-token="body-md">12</td>
+                  <td class="p-4 flex items-center gap-3">
+                    <button type="button" class="text-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Edit</button>
+                    <button type="button" class="text-danger font-label text-label-md cursor-pointer" data-design-text-token="label-md">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 3: Create / Edit Listing -->
+        <section id="sd-create" hidden class="sd-panel bg-surface border border-border rounded-md p-6 sm:p-8 shadow-sm flex flex-col gap-5 max-w-3xl">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Create New Listing</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Listings are reviewed by our team before going live.</p>
+
+          <form class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Listing Title</span>
+              <input type="text" placeholder="e.g. Sony Alpha a6000 Mirrorless Camera" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-md bg-background border border-border text-body-md">
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Category</span>
+                <select class="w-full px-3.5 py-2.5 min-h-[44px] rounded-md bg-background border border-border text-body-md">
+                  <option>Electronics</option>
+                  <option>Furniture</option>
+                  <option>Vehicles</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Condition</span>
+                <select class="w-full px-3.5 py-2.5 min-h-[44px] rounded-md bg-background border border-border text-body-md">
+                  <option>Like New</option>
+                  <option>Used</option>
+                  <option>New</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Price (৳)</span>
+                <input type="number" value="38000" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-md bg-background border border-border text-body-md tabular-nums">
+              </label>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Product Photos (up to 4)</span>
+              <div class="grid grid-cols-4 gap-3">
+                <div class="aspect-[4/3] rounded-md overflow-hidden border border-border bg-surface-variant">
+                  <img src="images/image_3.png" alt="Photo 1" class="w-full h-full object-cover">
+                </div>
+                <div class="aspect-[4/3] rounded-md overflow-hidden border border-border bg-surface-variant">
+                  <img src="images/image_4.png" alt="Photo 2" class="w-full h-full object-cover">
+                </div>
+                <div class="aspect-[4/3] rounded-md border-2 border-dashed border-border bg-background flex flex-col items-center justify-center text-on-surface-variant gap-1">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Add photo</span>
+                </div>
+                <div class="aspect-[4/3] rounded-md border-2 border-dashed border-border bg-background flex flex-col items-center justify-center text-on-surface-variant gap-1">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Add photo</span>
+                </div>
+              </div>
+            </div>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Description</span>
+              <textarea rows="3" class="w-full px-3.5 py-2.5 rounded-md bg-background border border-border text-body-md focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" placeholder="Mention battery health, accessories, and any minor wear..."></textarea>
+            </label>
+            <div class="flex justify-end">
+              <button type="submit" class="px-6 py-3 min-h-[44px] rounded bg-accent text-on-accent font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Submit for Review</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- VIEW 4: My Sales -->
+        <section id="sd-sales" hidden class="sd-panel flex flex-col gap-5">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">My Sales</h1>
+          <div class="bg-surface border border-border rounded-md overflow-hidden shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-variant border-b border-border">
+                <tr>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Order</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Buyer</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Amount</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Payment</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="p-4 font-label text-label-md tabular-nums" data-design-text-token="label-md">#BDW-8412</td>
+                  <td class="p-4 font-body text-body-md" data-design-text-token="body-md">Nusrat Jahan (Dhaka)</td>
+                  <td class="p-4 font-title text-title-md tabular-nums" data-design-text-token="title-md">৳ 42,120</td>
+                  <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Paid</span></td>
+                  <td class="p-4"><button type="button" class="px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Mark as Shipped</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete Listing Confirmation Modal -->
+  <div id="sd-delete-modal" hidden class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-4">
+    <div class="bg-surface border border-border rounded-md p-6 max-w-md w-full shadow-lg flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-danger-container text-danger flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+        </div>
+        <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Delete listing?</h2>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        This will permanently remove <strong id="sd-delete-title" class="text-on-surface">this item</strong> from ReHaat. Active orders are unaffected.
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" id="sd-cancel-delete" class="px-4 py-2 min-h-[44px] rounded border border-border text-on-surface font-label text-label-md cursor-pointer" data-design-text-token="label-md">Cancel</button>
+        <button type="button" id="sd-confirm-delete" class="px-4 py-2 min-h-[44px] rounded bg-danger text-on-danger font-label text-label-md cursor-pointer" data-design-text-token="label-md">Delete Listing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Action Toast -->
+  <div id="sd-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 bg-primary text-on-primary px-4 py-3 rounded-md shadow-lg flex items-center gap-2.5 font-label text-label-md">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+    <span id="sd-toast-msg">Action completed</span>
+  </div>
+
+  <script data-stitch-original-script="175a3de330aae408===../../images/listing_sony_camera.jpg">
+    const sdNavs = document.querySelectorAll('.sd-nav');
+    const sdPanels = document.querySelectorAll('.sd-panel');
+    sdNavs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.sdTab;
+        sdNavs.forEach(b => {
+          b.classList.remove('bg-on-primary/15', 'text-on-primary');
+          b.classList.add('text-primary-container');
+        });
+        btn.classList.add('bg-on-primary/15', 'text-on-primary');
+        btn.classList.remove('text-primary-container');
+        sdPanels.forEach(p => { p.hidden = (p.id !== 'sd-' + target); });
+      });
+    });
+
+    const sdToast = document.getElementById('sd-toast');
+    const sdToastMsg = document.getElementById('sd-toast-msg');
+    let sdToastTimer;
+    function showSdToast(msg) {
+      if (!sdToast || !sdToastMsg) return;
+      sdToastMsg.textContent = msg;
+      sdToast.hidden = false;
+      clearTimeout(sdToastTimer);
+      sdToastTimer = setTimeout(() => { sdToast.hidden = true; }, 3200);
+    }
+
+    // Live Search & Status Filter on My Listings
+    const sdSearch = document.getElementById('sd-listing-search');
+    const sdStatus = document.getElementById('sd-listing-status');
+    function filterSellerListings() {
+      const q = (sdSearch?.value || '').trim().toLowerCase();
+      const st = sdStatus?.value || 'all';
+      document.querySelectorAll('#sd-listings tbody tr').forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const badge = row.querySelector('td:nth-child(3) span')?.textContent.trim() || '';
+        row.hidden = !((!q || text.includes(q)) && (st === 'all' || badge === st));
+      });
+    }
+    sdSearch?.addEventListener('input', filterSellerListings);
+    sdStatus?.addEventListener('change', filterSellerListings);
+
+    // Delete Listing Modal
+    const delModal = document.getElementById('sd-delete-modal');
+    const delTitle = document.getElementById('sd-delete-title');
+    let activeDeleteRow = null;
+    function bindListingRowActions(scope) {
+      scope.querySelectorAll('button').forEach(btn => {
+        if (btn.textContent.trim() === 'Delete') {
+          btn.addEventListener('click', () => {
+            activeDeleteRow = btn.closest('tr');
+            delTitle.textContent = activeDeleteRow?.querySelector('span.font-title')?.textContent || 'this item';
+            delModal.hidden = false;
+          });
+        } else if (btn.textContent.trim() === 'Edit') {
+          btn.addEventListener('click', () => {
+            document.querySelector('[data-sd-tab="create"]')?.click();
+            showSdToast('Loaded listing into editor');
+          });
+        }
+      });
+    }
+    bindListingRowActions(document.getElementById('sd-listings'));
+    document.getElementById('sd-cancel-delete')?.addEventListener('click', () => { delModal.hidden = true; });
+    document.getElementById('sd-confirm-delete')?.addEventListener('click', () => {
+      delModal.hidden = true;
+      activeDeleteRow?.remove();
+      showSdToast('Listing deleted');
+    });
+
+    // Create Listing Form Submit
+    document.querySelector('#sd-create form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const titleInput = e.target.querySelector('input[type="text"]');
+      const priceInput = e.target.querySelector('input[type="number"]');
+      const title = titleInput?.value.trim() || 'New Pre-Owned Item';
+      const price = Number(priceInput?.value || 5000).toLocaleString('en-IN');
+      const tbody = document.querySelector('#sd-listings tbody');
+      if (tbody) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="p-4 flex items-center gap-3">
+            <img src="images/image_3.png" alt="${title}" class="w-12 h-10 rounded object-cover">
+            <span class="font-title text-title-md" data-design-text-token="title-md">${title}</span>
+          </td>
+          <td class="p-4 font-title text-title-md tabular-nums" data-design-text-token="title-md">৳ ${price}</td>
+          <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Pending</span></td>
+          <td class="p-4 tabular-nums font-body text-body-md" data-design-text-token="body-md">0</td>
+          <td class="p-4 flex items-center gap-3">
+            <button type="button" class="text-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Edit</button>
+            <button type="button" class="text-danger font-label text-label-md cursor-pointer" data-design-text-token="label-md">Delete</button>
+          </td>
+        `;
+        tbody.prepend(tr);
+        bindListingRowActions(tr);
+      }
+      e.target.reset();
+      document.querySelector('[data-sd-tab="listings"]')?.click();
+      showSdToast('Listing submitted for admin review');
+    });
+
+    // Mark as Shipped
+    document.querySelectorAll('#sd-sales tbody button').forEach(btn => {
+      if (btn.textContent.trim() === 'Mark as Shipped') {
+        btn.addEventListener('click', () => {
+          btn.textContent = 'Shipped';
+          btn.disabled = true;
+          btn.className = 'px-3.5 py-1.5 rounded bg-success-container text-on-success-container font-label text-label-md cursor-default';
+          const shipKpi = document.querySelector('#sd-overview .text-warning');
+          if (shipKpi) {
+            const n = parseInt(shipKpi.textContent, 10);
+            if (!Number.isNaN(n) && n > 0) shipKpi.textContent = String(n - 1);
+          }
+          showSdToast('Order marked as shipped');
+        });
+      }
+    });
+
+    (function(){const r=document.documentElement,u=d=>{r.classList.toggle('dark',d);document.querySelectorAll('[data-theme-toggle]').forEach(b=>{b.setAttribute('aria-pressed',String(d));b.querySelector('.theme-icon-moon')?.classList.toggle('hidden',d);b.querySelector('.theme-icon-sun')?.classList.toggle('hidden',!d);});};if(localStorage.getItem('bechedaw-theme')==='dark')u(true);document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>{const n=!r.classList.contains('dark');localStorage.setItem('bechedaw-theme',n?'dark':'light');u(n);}));})();
+  </script>
+  <script>(function () {
+  const DICT = {
+    "Home": "হোম",
+    "Browse Listings": "সব বিজ্ঞাপন",
+    "Categories": "ক্যাটাগরি",
+    "About Us": "আমাদের সম্পর্কে",
+    "Contact": "যোগাযোগ",
+    "Login": "লগইন",
+    "Register": "নিবন্ধন",
+    "Bangladesh's Verified Community Bazaar": "বাংলাদেশের যাচাইকৃত কমিউনিটি বাজার",
+    "Sell what you don't need. Find what you do.": "অপ্রয়োজনীয় জিনিস বিক্রি করুন। প্রয়োজনীয়টি খুঁজে নিন।",
+    "Start Selling": "বিক্রি শুরু করুন",
+    "Explore Listings": "বিজ্ঞাপন দেখুন",
+    "Verified sellers": "যাচাইকৃত বিক্রেতা",
+    "Secure payment": "নিরাপদ পেমেন্ট",
+    "Moderated listings": "পর্যালোচিত বিজ্ঞাপন",
+    "Featured Listings": "জনপ্রিয় বিজ্ঞাপন",
+    "View all listings": "সব বিজ্ঞাপন দেখুন",
+    "Browse by Category": "ক্যাটাগরি অনুযায়ী দেখুন",
+    "Why ReHaat?": "কেন ReHaat?",
+    "Why Choose ReHaat": "কেন ReHaat বেছে নেবেন",
+    "How ReHaat Works": "ReHaat যেভাবে কাজ করে",
+    "All Cities": "সব শহর",
+    "Dhaka": "ঢাকা",
+    "Chattogram": "চট্টগ্রাম",
+    "Sylhet": "সিলেট",
+    "Rajshahi": "রাজশাহী",
+    "View Details": "বিস্তারিত দেখুন",
+    "Filters": "ফিল্টার",
+    "Clear all": "সব মুছুন",
+    "Clear filters": "ফিল্টার মুছুন",
+    "Category": "ক্যাটাগরি",
+    "Price range (৳)": "মূল্য সীমা (৳)",
+    "Condition": "অবস্থা",
+    "Location": "অবস্থান",
+    "Apply filters": "ফিল্টার প্রয়োগ করুন",
+    "Sort by:": "সাজান:",
+    "New": "নতুন",
+    "Like New": "নতুনের মতো",
+    "Used": "ব্যবহৃত",
+    "Refurbished": "রিফার্বিশড",
+    "No listings match your filters": "আপনার ফিল্টারের সাথে কোনো বিজ্ঞাপন মেলেনি",
+    "Something went wrong": "কিছু একটা সমস্যা হয়েছে",
+    "Retry": "আবার চেষ্টা করুন",
+    "Description": "বিবরণ",
+    "Posted": "পোস্ট করা হয়েছে",
+    "Verified Seller": "যাচাইকৃত বিক্রেতা",
+    "View Seller Profile": "বিক্রেতার প্রোফাইল",
+    "Buy Now": "এখনই কিনুন",
+    "Sold Out": "বিক্রি হয়ে গেছে",
+    "Make an Offer": "দাম প্রস্তাব করুন",
+    "Save": "সংরক্ষণ",
+    "Saved": "সংরক্ষিত",
+    "Bechedaw Escrow Protection": "বেচেদাও এসক্রো সুরক্ষা",
+    "1. Held Safely": "১. নিরাপদে জমা",
+    "2. Inspect": "২. যাচাই করুন",
+    "3. Released": "৩. অর্থ প্রদান",
+    "Similar listings": "একই ধরনের বিজ্ঞাপন",
+    "Sign In": "সাইন ইন",
+    "Create Account": "অ্যাকাউন্ট তৈরি করুন",
+    "Back to marketplace": "মার্কেটপ্লেসে ফিরে যান",
+    "Your friendly neighborhood bazaar, verified.": "আপনার বিশ্বস্ত স্থানীয় বাজার, যাচাইকৃত।",
+    "Overview": "সংক্ষিপ্ত চিত্র",
+    "My Orders": "আমার অর্ডার",
+    "Order Details": "অর্ডারের বিবরণ",
+    "Wishlist": "পছন্দের তালিকা",
+    "Become a Seller": "বিক্রেতা হন",
+    "My Listings": "আমার বিজ্ঞাপন",
+    "Create Listing": "নতুন বিজ্ঞাপন",
+    "Create New Listing": "নতুন বিজ্ঞাপন তৈরি করুন",
+    "My Sales": "আমার বিক্রি",
+    "Manage Sellers": "বিক্রেতা ব্যবস্থাপনা",
+    "Manage Listings": "বিজ্ঞাপন ব্যবস্থাপনা",
+    "Manage Users": "ব্যবহারকারী ব্যবস্থাপনা",
+    "Manage Categories": "ক্যাটাগরি ব্যবস্থাপনা",
+    "Orders & Transactions": "অর্ডার ও লেনদেন",
+    "Manage Reviews": "রিভিউ ব্যবস্থাপনা",
+    "Admin Overview": "অ্যাডমিন সারসংক্ষেপ",
+    "Seller Overview": "বিক্রেতা সারসংক্ষেপ",
+    "Buyer Overview": "ক্রেতা সারসংক্ষেপ",
+    "Needs Attention": "মনোযোগ প্রয়োজন",
+    "Most Popular Categories": "জনপ্রিয় ক্যাটাগরি",
+    "Monthly Orders & Listings Trend": "মাসিক অর্ডার ও বিজ্ঞাপনের ধারা",
+    "Monthly Revenue (৳)": "মাসিক আয় (৳)",
+    "Listing Status": "বিজ্ঞাপনের অবস্থা",
+    "Total Users": "মোট ব্যবহারকারী",
+    "Sellers": "বিক্রেতা",
+    "Listings": "বিজ্ঞাপন",
+    "Total Orders": "মোট অর্ডার",
+    "Total Revenue": "মোট আয়",
+    "Total Listings": "মোট বিজ্ঞাপন",
+    "Orders Received": "প্রাপ্ত অর্ডার",
+    "Pending Shipments": "বাকি ডেলিভারি",
+    "Pending Seller Applications": "অপেক্ষমান বিক্রেতা আবেদন",
+    "Pending Listing Approvals": "অপেক্ষমান বিজ্ঞাপন অনুমোদন",
+    "Open Refund Requests": "খোলা রিফান্ড অনুরোধ",
+    "Approve": "অনুমোদন",
+    "Approved": "অনুমোদিত",
+    "Reject": "বাতিল",
+    "Rejected": "বাতিলকৃত",
+    "Feature": "ফিচার করুন",
+    "Featured": "ফিচার্ড",
+    "Remove": "মুছুন",
+    "Edit": "সম্পাদনা",
+    "Delete": "মুছে ফেলুন",
+    "Mark as Shipped": "পাঠানো হয়েছে",
+    "Shipped": "পাঠানো হয়েছে",
+    "Submit for Review": "পর্যালোচনার জন্য জমা দিন",
+    "Shipping Details": "ডেলিভারি তথ্য",
+    "Full name": "পুরো নাম",
+    "Phone number": "ফোন নম্বর",
+    "Checkout": "চেকআউট",
+    "Success": "সফল",
+    "Failed": "ব্যর্থ",
+    "Cancelled": "বাতিল",
+    "ReHaat Assistant": "ReHaat অ্যাসিস্ট্যান্ট",
+    "AI shopping assistant": "এআই শপিং সহায়ক",
+    "Subscribe": "সাবস্ক্রাইব",
+    "Search phones, desks, bikes...": "ফোন, ডেস্ক, বাইক খুঁজুন...",
+    "Search phones, furniture, bikes...": "ফোন, আসবাবপত্র, বাইক খুঁজুন...",
+    "Search title or description...": "শিরোনাম বা বিবরণ খুঁজুন...",
+    "Search my listings...": "আমার বিজ্ঞাপন খুঁজুন..."
+  };
+
+  function collectTextNodes(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        const tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'NOSCRIPT') {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (parent.closest('.material-symbols-outlined, [data-lang-toggle]')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      const raw = n.nodeValue;
+      const trimmed = raw.trim();
+      if (trimmed && Object.prototype.hasOwnProperty.call(DICT, trimmed)) {
+        n._enRaw = raw;
+        n._enKey = trimmed;
+        nodes.push(n);
+      }
+    }
+    return nodes;
+  }
+
+  let cachedNodes = null;
+
+  function applyLanguage(lang) {
+    if (!cachedNodes) cachedNodes = collectTextNodes(document.body);
+    document.documentElement.lang = lang;
+
+    cachedNodes.forEach(n => {
+      if (lang === 'bn') {
+        n.nodeValue = n._enRaw.replace(n._enKey, DICT[n._enKey]);
+      } else {
+        n.nodeValue = n._enRaw;
+      }
+    });
+
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+      if (!el.dataset.enPlaceholder) {
+        const ph = el.getAttribute('placeholder') || '';
+        if (Object.prototype.hasOwnProperty.call(DICT, ph)) {
+          el.dataset.enPlaceholder = ph;
+        }
+      }
+      if (el.dataset.enPlaceholder) {
+        el.setAttribute('placeholder', lang === 'bn' ? DICT[el.dataset.enPlaceholder] : el.dataset.enPlaceholder);
+      }
+    });
+
+    document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(lang === 'bn'));
+      const enSpan = btn.querySelector('.lang-pill-en');
+      const bnSpan = btn.querySelector('.lang-pill-bn');
+      if (enSpan && bnSpan) {
+        if (lang === 'bn') {
+          enSpan.classList.remove('bg-primary', 'text-on-primary');
+          enSpan.classList.add('text-on-surface-variant');
+          bnSpan.classList.add('bg-primary', 'text-on-primary');
+          bnSpan.classList.remove('text-on-surface-variant');
+        } else {
+          bnSpan.classList.remove('bg-primary', 'text-on-primary');
+          bnSpan.classList.add('text-on-surface-variant');
+          enSpan.classList.add('bg-primary', 'text-on-primary');
+          enSpan.classList.remove('text-on-surface-variant');
+        }
+      }
+    });
+  }
+
+  const saved = localStorage.getItem('bechedaw-lang') === 'bn' ? 'bn' : 'en';
+  if (saved === 'bn') applyLanguage('bn');
+
+  document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.lang === 'bn' ? 'en' : 'bn';
+      localStorage.setItem('bechedaw-lang', next);
+      applyLanguage(next);
+    });
+  });
+})();
+</script>
+
+
+</body></html>

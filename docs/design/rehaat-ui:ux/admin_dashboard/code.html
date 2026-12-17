@@ -1,0 +1,985 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — ReHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B5D4B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E9F3ED',
+        'on-primary-container': '#002018',
+        'accent': '#C2410C',
+        'accent-light': '#FDBA74',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDE8',
+        'on-accent-container': '#390C00',
+        'background': '#FAF6EF',
+        'on-background': '#1B1B18',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1B18',
+        'surface-variant': '#F4F0E9',
+        'on-surface-variant': '#6B675F',
+        'border': '#E7E0D3',
+        'outline': '#6B675F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'condition-new-bg': '#E9F3ED',
+        'condition-new-text': '#0B5D4B',
+        'condition-likenew-bg': '#E0F2FE',
+        'condition-likenew-text': '#0369A1',
+        'condition-used-bg': '#F4F0E9',
+        'condition-used-text': '#484742',
+        'condition-refurb-bg': '#FEF3C7',
+        'condition-refurb-text': '#92400E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* Bechedaw.com Dark Mode Theme (activated via html.dark) */
+html.dark body,
+html.dark .bg-background {
+  background-color: #111210 !important;
+  color: #F4F1EA !important;
+}
+
+html.dark .bg-surface {
+  background-color: #1B1C19 !important;
+}
+
+html.dark .bg-surface-variant {
+  background-color: #252722 !important;
+}
+
+html.dark aside.bg-primary {
+  background-color: #0D3B30 !important;
+}
+
+html.dark .border-border,
+html.dark .divide-border > :not([hidden]) ~ :not([hidden]) {
+  border-color: #31332D !important;
+}
+
+html.dark .text-on-surface,
+html.dark .text-on-background {
+  color: #F4F1EA !important;
+}
+
+html.dark .text-on-surface-variant {
+  color: #B5B0A6 !important;
+}
+
+html.dark .text-primary {
+  color: #4CC9A6 !important;
+}
+
+html.dark .border-primary {
+  border-color: #4CC9A6 !important;
+}
+
+html.dark .bg-primary-container {
+  background-color: #14332B !important;
+}
+
+html.dark .text-on-primary-container {
+  color: #A7F3D0 !important;
+}
+
+html.dark .bg-accent {
+  background-color: #EA580C !important;
+}
+
+html.dark .text-accent {
+  color: #FB923C !important;
+}
+
+html.dark .bg-success-container {
+  background-color: #143322 !important;
+}
+html.dark .text-on-success-container,
+html.dark .text-success {
+  color: #86EFAC !important;
+}
+
+html.dark .bg-warning-container {
+  background-color: #38240D !important;
+}
+html.dark .text-on-warning-container,
+html.dark .text-warning {
+  color: #FBBF24 !important;
+}
+
+html.dark .bg-danger-container {
+  background-color: #3B1518 !important;
+}
+html.dark .text-on-danger-container,
+html.dark .text-danger {
+  color: #FCA5A5 !important;
+}
+
+html.dark .bg-condition-new-bg {
+  background-color: #14332B !important;
+}
+html.dark .text-condition-new-text {
+  color: #6EE7B7 !important;
+}
+
+html.dark .bg-condition-likenew-bg {
+  background-color: #0F2D3D !important;
+}
+html.dark .text-condition-likenew-text {
+  color: #7DD3FC !important;
+}
+
+html.dark .bg-condition-used-bg {
+  background-color: #282924 !important;
+}
+html.dark .text-condition-used-text {
+  color: #D6D3CD !important;
+}
+
+html.dark .bg-condition-refurb-bg {
+  background-color: #38240D !important;
+}
+html.dark .text-condition-refurb-text {
+  color: #FCD34D !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark select,
+html.dark textarea {
+  background-color: #141512 !important;
+  border-color: #353730 !important;
+  color: #F4F1EA !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8E8A80 !important;
+}
+
+/* SVG chart dark mode harmony */
+html.dark svg line[stroke="#E7E0D3"] {
+  stroke: #31332D !important;
+}
+html.dark svg polyline[stroke="#0B5D4B"] {
+  stroke: #4CC9A6 !important;
+}
+html.dark svg polygon[fill="#0B5D4B"] {
+  fill: #4CC9A6 !important;
+}
+html.dark svg circle[stroke="#0B5D4B"] {
+  stroke: #4CC9A6 !important;
+  fill: #1B1C19 !important;
+}
+html.dark svg circle[fill="#0B5D4B"] {
+  fill: #4CC9A6 !important;
+  stroke: #1B1C19 !important;
+}
+html.dark svg text[fill="#6B675F"] {
+  fill: #B5B0A6 !important;
+}
+html.dark svg text[fill="#1B1B18"] {
+  fill: #F4F1EA !important;
+}
+</style>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Green Sidebar (Admin Menu) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-primary text-on-primary p-5 flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-2.5">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#FFFFFF"></rect>
+            <g transform="translate(3.2 3.2) scale(0.8)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M9.5 5L4 10.5V27H8V17H12.2L16.5 23.5V27H20.5V18H24V27H28V5H24V14H20.5V5H16.5V7.8C15.7 6.1 14 5 11.8 5H9.5ZM8 8.8H12.2C13.6 8.8 14.6 9.8 14.6 11.1C14.6 12.4 13.6 13.4 12.2 13.4H8V8.8Z" fill="#0B5D4B"></path>
+              <circle cx="11.3" cy="11.1" r="1.7" fill="#C2410C"></circle>
+            </g>
+          </svg>
+          <div class="flex flex-col min-w-0 leading-tight">
+            <span class="font-headline font-bold text-headline-sm tracking-tight" data-design-text-token="headline-sm"><span class="text-on-primary">Re</span><span class="text-accent-light">Haat</span></span>
+            <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Admin Console</span>
+          </div>
+        </a>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-1">
+          <button type="button" data-ad-tab="overview" class="ad-nav flex items-center gap-3 px-3.5 py-2.5 rounded bg-on-primary/15 text-on-primary font-label text-label-md text-left cursor-pointer" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </button>
+          <button type="button" data-ad-tab="sellers" class="ad-nav flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-md text-left cursor-pointer" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span>Manage Sellers</span>
+          </button>
+          <button type="button" data-ad-tab="listings" class="ad-nav flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-md text-left cursor-pointer" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span>Manage Listings</span>
+          </button>
+          <button type="button" data-ad-tab="users" class="ad-nav flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-md text-left cursor-pointer" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span>Manage Users</span>
+          </button>
+          <button type="button" data-ad-tab="categories" class="ad-nav flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-md text-left cursor-pointer" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+            <span>Manage Categories</span>
+          </button>
+          <button type="button" data-ad-tab="orders" class="ad-nav flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-md text-left cursor-pointer" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            <span>Orders &amp; Transactions</span>
+          </button>
+          <button type="button" data-ad-tab="reviews" class="ad-nav flex items-center gap-3 px-3.5 py-2.5 rounded text-primary-container hover:bg-on-primary/10 font-label text-label-md text-left cursor-pointer" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">reviews</span>
+            <span>Manage Reviews</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-on-primary/20 flex items-center gap-3">
+        <img src="images/image_1.png" alt="Admin" class="w-9 h-9 rounded-full object-cover">
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Farhana Rahman</span>
+          <span class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Platform Admin</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+      <header class="h-16 bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2 font-body text-body-md text-on-surface-variant">
+          <span data-design-text-token="body-md">Admin Console</span>
+          <span>/</span>
+          <span class="text-on-surface" data-design-text-token="body-md">Platform Oversight</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" data-lang-toggle aria-label="Switch language between English and Bangla" aria-pressed="false" title="Switch language (EN / বাংলা)" class="inline-flex items-center p-0.5 rounded-full border border-border bg-background text-label-sm font-label cursor-pointer shrink-0">
+            <span class="lang-pill-en px-2 py-1 rounded-full bg-primary text-on-primary transition-colors">EN</span>
+            <span class="lang-pill-bn px-2 py-1 rounded-full text-on-surface-variant transition-colors">বাংলা</span>
+          </button>
+          <button type="button" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode" class="w-10 h-10 rounded-full border border-border bg-background text-on-surface hover:bg-surface-variant flex items-center justify-center cursor-pointer transition-colors">
+            <span class="material-symbols-outlined text-title-lg theme-icon-moon" aria-hidden="true">dark_mode</span>
+            <span class="material-symbols-outlined text-title-lg theme-icon-sun hidden" aria-hidden="true">light_mode</span>
+          </button>
+          <img src="images/image_1.png" alt="Admin" class="w-9 h-9 rounded-full object-cover border border-border">
+        </div>
+      </header>
+
+      <main class="flex-1 p-8 max-w-6xl w-full mx-auto flex flex-col gap-8">
+
+        <!-- 1. OVERVIEW -->
+        <section id="ad-overview" class="ad-panel flex flex-col gap-6">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Admin Overview</h1>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="p-4 bg-surface border border-border rounded-md shadow-sm flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Users</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1,482</span>
+            </div>
+            <div class="p-4 bg-surface border border-border rounded-md shadow-sm flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Sellers</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">164</span>
+              <span class="font-body text-body-sm text-warning tabular-nums" data-design-text-token="body-sm">8 pending</span>
+            </div>
+            <div class="p-4 bg-surface border border-border rounded-md shadow-sm flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Listings</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">412</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">211 active · 14 pending</span>
+            </div>
+            <div class="p-4 bg-surface border border-border rounded-md shadow-sm flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Orders</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">329</span>
+            </div>
+            <div class="p-4 bg-surface border border-border rounded-md shadow-sm flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Revenue</span>
+              <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">৳ 18.4L</span>
+            </div>
+          </div>
+
+          <!-- Needs Attention + Popular Categories -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-surface border border-border rounded-md p-6 shadow-sm flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Needs Attention</h2>
+              <div class="flex flex-col gap-3">
+                <div class="p-3.5 rounded bg-warning-container/40 border border-warning/30 flex items-center justify-between">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pending Seller Applications</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-md tabular-nums" data-design-text-token="label-md">8</span>
+                </div>
+                <div class="p-3.5 rounded bg-primary-container/50 border border-primary/20 flex items-center justify-between">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pending Listing Approvals</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">14</span>
+                </div>
+                <div class="p-3.5 rounded bg-danger-container/40 border border-danger/30 flex items-center justify-between">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Open Refund Requests</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-danger text-on-danger font-label text-label-md tabular-nums" data-design-text-token="label-md">2</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-surface border border-border rounded-md p-6 shadow-sm flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Most Popular Categories</h2>
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-32 font-label text-label-md" data-design-text-token="label-md">Books</span>
+                  <div class="flex-1 h-3 rounded-full bg-surface-variant"><div class="h-full bg-primary rounded-full w-4/5"></div></div>
+                  <span class="w-10 text-right tabular-nums font-label text-label-md" data-design-text-token="label-md">64</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-32 font-label text-label-md" data-design-text-token="label-md">Electronics</span>
+                  <div class="flex-1 h-3 rounded-full bg-surface-variant"><div class="h-full bg-primary rounded-full w-3/5"></div></div>
+                  <span class="w-10 text-right tabular-nums font-label text-label-md" data-design-text-token="label-md">48</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-32 font-label text-label-md" data-design-text-token="label-md">Furniture</span>
+                  <div class="flex-1 h-3 rounded-full bg-surface-variant"><div class="h-full bg-primary rounded-full w-2/5"></div></div>
+                  <span class="w-10 text-right tabular-nums font-label text-label-md" data-design-text-token="label-md">31</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly Orders & Listings Trend -->
+          <div class="bg-surface border border-border rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Monthly Orders &amp; Listings Trend</h2>
+              <div class="flex items-center gap-4 font-label text-label-sm">
+                <span class="inline-flex items-center gap-1.5 text-on-surface" data-design-text-token="label-sm"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Orders</span>
+                <span class="inline-flex items-center gap-1.5 text-on-surface-variant" data-design-text-token="label-sm"><span class="w-2.5 h-2.5 rounded-full bg-accent"></span>New Listings</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 600 155" class="w-full h-44" aria-label="Monthly orders and listings trend chart">
+              <line x1="20" y1="25" x2="580" y2="25" stroke="#E7E0D3" stroke-dasharray="4,4" stroke-width="1"></line>
+              <line x1="20" y1="65" x2="580" y2="65" stroke="#E7E0D3" stroke-dasharray="4,4" stroke-width="1"></line>
+              <line x1="20" y1="105" x2="580" y2="105" stroke="#E7E0D3" stroke-dasharray="4,4" stroke-width="1"></line>
+              <polygon fill="#0B5D4B" fill-opacity="0.07" points="30,105 138,85 246,90 354,55 462,40 570,22 570,125 30,125"></polygon>
+              <polyline fill="none" stroke="#0B5D4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="30,105 138,85 246,90 354,55 462,40 570,22"></polyline>
+              <polyline fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="5,4" stroke-linecap="round" stroke-linejoin="round" points="30,115 138,100 246,80 354,70 462,58 570,38"></polyline>
+              <circle cx="30" cy="105" r="4.5" fill="#FFFFFF" stroke="#0B5D4B" stroke-width="2.5"></circle>
+              <circle cx="138" cy="85" r="4.5" fill="#FFFFFF" stroke="#0B5D4B" stroke-width="2.5"></circle>
+              <circle cx="246" cy="90" r="4.5" fill="#FFFFFF" stroke="#0B5D4B" stroke-width="2.5"></circle>
+              <circle cx="354" cy="55" r="4.5" fill="#FFFFFF" stroke="#0B5D4B" stroke-width="2.5"></circle>
+              <circle cx="462" cy="40" r="4.5" fill="#FFFFFF" stroke="#0B5D4B" stroke-width="2.5"></circle>
+              <circle cx="570" cy="22" r="5" fill="#0B5D4B" stroke="#FFFFFF" stroke-width="2"></circle>
+              <text x="30" y="145" text-anchor="middle" fill="#6B675F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Jul</text>
+              <text x="138" y="145" text-anchor="middle" fill="#6B675F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Aug</text>
+              <text x="246" y="145" text-anchor="middle" fill="#6B675F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Sep</text>
+              <text x="354" y="145" text-anchor="middle" fill="#6B675F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Oct</text>
+              <text x="462" y="145" text-anchor="middle" fill="#6B675F" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Nov</text>
+              <text x="570" y="145" text-anchor="middle" fill="#1B1B18" font-weight="600" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Dec</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 2. MANAGE SELLERS -->
+        <section id="ad-sellers" hidden class="ad-panel flex flex-col gap-5">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Manage Sellers</h1>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-surface border border-border rounded-md overflow-hidden shadow-sm">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-variant border-b border-border">
+                  <tr>
+                    <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Business</th>
+                    <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Status</th>
+                    <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr>
+                    <td class="p-4 font-title text-title-md" data-design-text-token="title-md">Dhanmondi Pre-Owned Studio</td>
+                    <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Pending</span></td>
+                    <td class="p-4 flex items-center gap-2">
+                      <button type="button" class="px-3 py-1 rounded bg-success text-on-success font-label text-label-md cursor-pointer" data-design-text-token="label-md">Approve</button>
+                      <button type="button" class="px-3 py-1 rounded bg-danger text-on-danger font-label text-label-md cursor-pointer" data-design-text-token="label-md">Reject</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- NID Detail Drawer Preview -->
+            <aside class="lg:col-span-4 bg-surface border border-border rounded-md p-5 shadow-sm flex flex-col gap-3">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Verification Document</h2>
+              <img src="images/image_2.png" alt="Uploaded NID document" class="w-full rounded border border-border object-cover">
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Submitted by Nusrat Jahan · Dhaka</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 3. MANAGE LISTINGS -->
+        <section id="ad-listings" hidden class="ad-panel flex flex-col gap-5">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Manage Listings</h1>
+          <div class="bg-surface border border-border rounded-md overflow-hidden shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-variant border-b border-border">
+                <tr>
+                  <th class="p-4"><input type="checkbox" aria-label="Select all"></th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Listing</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Price</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="p-4"><input type="checkbox" aria-label="Select Sony Alpha"></td>
+                  <td class="p-4 font-title text-title-md" data-design-text-token="title-md">Sony Alpha a6000 Kit</td>
+                  <td class="p-4 tabular-nums font-title text-title-md" data-design-text-token="title-md">৳ 38,000</td>
+                  <td class="p-4 flex items-center gap-2">
+                    <button type="button" class="px-3 py-1 rounded bg-success text-on-success font-label text-label-md cursor-pointer" data-design-text-token="label-md">Approve</button>
+                    <button type="button" class="px-3 py-1 rounded border border-primary text-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Feature</button>
+                    <button type="button" class="px-3 py-1 rounded text-danger font-label text-label-md cursor-pointer" data-design-text-token="label-md">Remove</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. MANAGE USERS -->
+        <section id="ad-users" hidden class="ad-panel flex flex-col gap-5">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Manage Users</h1>
+          <div class="bg-surface border border-border rounded-md overflow-hidden shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-variant border-b border-border">
+                <tr>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">User</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Role</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="p-4 font-body text-body-md" data-design-text-token="body-md">Tariqul Islam (tariqul@example.com)</td>
+                  <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Buyer</span></td>
+                  <td class="p-4 flex items-center gap-3">
+                    <button type="button" class="text-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Promote to seller</button>
+                    <button type="button" class="text-danger font-label text-label-md cursor-pointer" data-design-text-token="label-md">Ban</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. MANAGE CATEGORIES -->
+        <section id="ad-categories" hidden class="ad-panel flex flex-col gap-5">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Manage Categories</h1>
+          <div class="bg-surface border border-border rounded-md overflow-hidden shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-variant border-b border-border">
+                <tr>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Category</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Listings</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Active</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Delete</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="p-4 font-title text-title-md" data-design-text-token="title-md">Electronics</td>
+                  <td class="p-4 tabular-nums font-body text-body-md" data-design-text-token="body-md">48</td>
+                  <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Active</span></td>
+                  <td class="p-4">
+                    <button type="button" disabled title="Cannot delete category while listings exist" class="px-3 py-1 rounded bg-surface-variant text-on-surface-variant opacity-50 cursor-not-allowed font-label text-label-md" data-design-text-token="label-md">Delete (48 listings)</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. ORDERS & TRANSACTIONS -->
+        <section id="ad-orders" hidden class="ad-panel flex flex-col gap-5">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Orders &amp; Transactions</h1>
+          <div class="bg-surface border border-border rounded-md overflow-hidden shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-variant border-b border-border">
+                <tr>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Transaction ID</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Order</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Amount</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Status</th>
+                  <th class="p-4 font-label text-label-md" data-design-text-token="label-md">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr>
+                  <td class="p-4 font-label text-label-md tabular-nums" data-design-text-token="label-md">TXN-992041</td>
+                  <td class="p-4 font-body text-body-md tabular-nums" data-design-text-token="body-md">#BDW-8412</td>
+                  <td class="p-4 font-title text-title-md tabular-nums" data-design-text-token="title-md">৳ 42,120</td>
+                  <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Paid</span></td>
+                  <td class="p-4"><button type="button" class="text-danger font-label text-label-md cursor-pointer" data-design-text-token="label-md">Refund</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. MANAGE REVIEWS -->
+        <section id="ad-reviews" hidden class="ad-panel flex flex-col gap-5">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Manage Reviews</h1>
+          <div class="bg-surface border border-border rounded-md p-5 shadow-sm flex items-center justify-between gap-4">
+            <div>
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nusrat Jahan → Tanvir Ahmed (5 stars)</p>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">&#34;Smooth handover and honest condition description.&#34;</p>
+            </div>
+            <button type="button" class="px-3.5 py-2 rounded border border-danger text-danger font-label text-label-md cursor-pointer" data-design-text-token="label-md">Remove</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Refund Confirmation Modal -->
+  <div id="ad-refund-modal" hidden class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-4">
+    <div class="bg-surface border border-border rounded-md p-6 max-w-md w-full shadow-lg flex flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-danger-container text-danger flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">currency_exchange</span>
+        </div>
+        <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Issue Refund?</h2>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Confirm full refund of <strong class="text-on-surface tabular-nums">৳ 42,120</strong> for transaction <strong id="ad-refund-txn" class="text-on-surface tabular-nums">TXN-992041</strong> via SSLCommerz.
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" id="ad-cancel-refund" class="px-4 py-2 min-h-[44px] rounded border border-border text-on-surface font-label text-label-md cursor-pointer" data-design-text-token="label-md">Cancel</button>
+        <button type="button" id="ad-confirm-refund" class="px-4 py-2 min-h-[44px] rounded bg-danger text-on-danger font-label text-label-md cursor-pointer" data-design-text-token="label-md">Confirm Refund</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Action Toast -->
+  <div id="ad-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 bg-primary text-on-primary px-4 py-3 rounded-md shadow-lg flex items-center gap-2.5 font-label text-label-md">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+    <span id="ad-toast-msg">Action completed</span>
+  </div>
+
+  <script>
+    const adNavs = document.querySelectorAll('.ad-nav');
+    const adPanels = document.querySelectorAll('.ad-panel');
+    adNavs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.adTab;
+        adNavs.forEach(b => {
+          b.classList.remove('bg-on-primary/15', 'text-on-primary');
+          b.classList.add('text-primary-container');
+        });
+        btn.classList.add('bg-on-primary/15', 'text-on-primary');
+        btn.classList.remove('text-primary-container');
+        adPanels.forEach(p => { p.hidden = (p.id !== 'ad-' + target); });
+      });
+    });
+
+    const adToast = document.getElementById('ad-toast');
+    const adToastMsg = document.getElementById('ad-toast-msg');
+    let toastTimer;
+    function showToast(msg) {
+      if (!adToast || !adToastMsg) return;
+      adToastMsg.textContent = msg;
+      adToast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { adToast.hidden = true; }, 3200);
+    }
+
+    function decrementBadge(selector) {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const n = parseInt(el.textContent, 10);
+      if (!Number.isNaN(n) && n > 0) el.textContent = String(n - 1);
+    }
+
+    // Manage Sellers actions
+    document.querySelectorAll('#ad-sellers tbody button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const badge = row?.querySelector('span');
+        const action = btn.textContent.trim();
+        if (badge) {
+          if (action === 'Approve') {
+            badge.textContent = 'Approved';
+            badge.className = 'px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+            showToast('Seller application approved');
+          } else {
+            badge.textContent = 'Rejected';
+            badge.className = 'px-2.5 py-1 rounded-full bg-danger-container text-danger font-label text-label-md';
+            showToast('Seller application rejected');
+          }
+        }
+        row?.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.add('opacity-40', 'cursor-not-allowed'); });
+        decrementBadge('#ad-overview .bg-warning');
+      });
+    });
+
+    // Manage Listings actions
+    document.querySelectorAll('#ad-listings tbody button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const action = btn.textContent.trim();
+        if (action === 'Approve') {
+          btn.textContent = 'Approved';
+          btn.disabled = true;
+          btn.classList.add('opacity-60');
+          decrementBadge('#ad-overview .bg-primary.rounded-full');
+          showToast('Listing approved and published');
+        } else if (action === 'Feature') {
+          const featured = btn.dataset.featured === 'true';
+          btn.dataset.featured = String(!featured);
+          btn.textContent = featured ? 'Feature' : 'Featured';
+          showToast(featured ? 'Removed from featured' : 'Listing marked as featured');
+        } else if (action === 'Remove') {
+          row?.remove();
+          showToast('Listing removed');
+        }
+      });
+    });
+
+    // Manage Users actions
+    document.querySelectorAll('#ad-users tbody button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const badge = row?.querySelector('span');
+        const action = btn.textContent.trim();
+        if (action === 'Promote to seller' && badge) {
+          badge.textContent = 'Seller';
+          badge.className = 'px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+          btn.remove();
+          showToast('User promoted to Verified Seller');
+        } else if (action === 'Ban' && badge) {
+          badge.textContent = 'Banned';
+          badge.className = 'px-2.5 py-1 rounded-full bg-danger-container text-danger font-label text-label-md';
+          btn.remove();
+          showToast('User account suspended');
+        }
+      });
+    });
+
+    // Manage Reviews actions
+    document.querySelectorAll('#ad-reviews button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.bg-surface')?.remove();
+        showToast('Review removed');
+      });
+    });
+
+    // Refund Modal
+    const refundModal = document.getElementById('ad-refund-modal');
+    const refundTxn = document.getElementById('ad-refund-txn');
+    let activeRefundRow = null;
+    document.querySelectorAll('#ad-orders button').forEach(btn => {
+      if (btn.textContent.trim() === 'Refund') {
+        btn.addEventListener('click', () => {
+          activeRefundRow = btn.closest('tr');
+          refundTxn.textContent = activeRefundRow?.querySelector('td')?.textContent || 'TXN-992041';
+          refundModal.hidden = false;
+        });
+      }
+    });
+    document.getElementById('ad-cancel-refund')?.addEventListener('click', () => { refundModal.hidden = true; });
+    document.getElementById('ad-confirm-refund')?.addEventListener('click', () => {
+      refundModal.hidden = true;
+      if (activeRefundRow) {
+        const statusBadge = activeRefundRow.querySelector('span');
+        if (statusBadge) {
+          statusBadge.textContent = 'Refunded';
+          statusBadge.className = 'px-2.5 py-1 rounded-full bg-danger-container text-danger font-label text-label-md';
+        }
+        activeRefundRow.querySelector('button')?.remove();
+        decrementBadge('#ad-overview .bg-danger');
+      }
+      showToast('Refund processed via SSLCommerz');
+    });
+
+    (function(){const r=document.documentElement,u=d=>{r.classList.toggle('dark',d);document.querySelectorAll('[data-theme-toggle]').forEach(b=>{b.setAttribute('aria-pressed',String(d));b.querySelector('.theme-icon-moon')?.classList.toggle('hidden',d);b.querySelector('.theme-icon-sun')?.classList.toggle('hidden',!d);});};if(localStorage.getItem('bechedaw-theme')==='dark')u(true);document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>{const n=!r.classList.contains('dark');localStorage.setItem('bechedaw-theme',n?'dark':'light');u(n);}));})();
+  </script>
+  <script>(function () {
+  const DICT = {
+    "Home": "হোম",
+    "Browse Listings": "সব বিজ্ঞাপন",
+    "Categories": "ক্যাটাগরি",
+    "About Us": "আমাদের সম্পর্কে",
+    "Contact": "যোগাযোগ",
+    "Login": "লগইন",
+    "Register": "নিবন্ধন",
+    "Bangladesh's Verified Community Bazaar": "বাংলাদেশের যাচাইকৃত কমিউনিটি বাজার",
+    "Sell what you don't need. Find what you do.": "অপ্রয়োজনীয় জিনিস বিক্রি করুন। প্রয়োজনীয়টি খুঁজে নিন।",
+    "Start Selling": "বিক্রি শুরু করুন",
+    "Explore Listings": "বিজ্ঞাপন দেখুন",
+    "Verified sellers": "যাচাইকৃত বিক্রেতা",
+    "Secure payment": "নিরাপদ পেমেন্ট",
+    "Moderated listings": "পর্যালোচিত বিজ্ঞাপন",
+    "Featured Listings": "জনপ্রিয় বিজ্ঞাপন",
+    "View all listings": "সব বিজ্ঞাপন দেখুন",
+    "Browse by Category": "ক্যাটাগরি অনুযায়ী দেখুন",
+    "Why ReHaat?": "কেন ReHaat?",
+    "Why Choose ReHaat": "কেন ReHaat বেছে নেবেন",
+    "How ReHaat Works": "ReHaat যেভাবে কাজ করে",
+    "All Cities": "সব শহর",
+    "Dhaka": "ঢাকা",
+    "Chattogram": "চট্টগ্রাম",
+    "Sylhet": "সিলেট",
+    "Rajshahi": "রাজশাহী",
+    "View Details": "বিস্তারিত দেখুন",
+    "Filters": "ফিল্টার",
+    "Clear all": "সব মুছুন",
+    "Clear filters": "ফিল্টার মুছুন",
+    "Category": "ক্যাটাগরি",
+    "Price range (৳)": "মূল্য সীমা (৳)",
+    "Condition": "অবস্থা",
+    "Location": "অবস্থান",
+    "Apply filters": "ফিল্টার প্রয়োগ করুন",
+    "Sort by:": "সাজান:",
+    "New": "নতুন",
+    "Like New": "নতুনের মতো",
+    "Used": "ব্যবহৃত",
+    "Refurbished": "রিফার্বিশড",
+    "No listings match your filters": "আপনার ফিল্টারের সাথে কোনো বিজ্ঞাপন মেলেনি",
+    "Something went wrong": "কিছু একটা সমস্যা হয়েছে",
+    "Retry": "আবার চেষ্টা করুন",
+    "Description": "বিবরণ",
+    "Posted": "পোস্ট করা হয়েছে",
+    "Verified Seller": "যাচাইকৃত বিক্রেতা",
+    "View Seller Profile": "বিক্রেতার প্রোফাইল",
+    "Buy Now": "এখনই কিনুন",
+    "Sold Out": "বিক্রি হয়ে গেছে",
+    "Make an Offer": "দাম প্রস্তাব করুন",
+    "Save": "সংরক্ষণ",
+    "Saved": "সংরক্ষিত",
+    "Bechedaw Escrow Protection": "বেচেদাও এসক্রো সুরক্ষা",
+    "1. Held Safely": "১. নিরাপদে জমা",
+    "2. Inspect": "২. যাচাই করুন",
+    "3. Released": "৩. অর্থ প্রদান",
+    "Similar listings": "একই ধরনের বিজ্ঞাপন",
+    "Sign In": "সাইন ইন",
+    "Create Account": "অ্যাকাউন্ট তৈরি করুন",
+    "Back to marketplace": "মার্কেটপ্লেসে ফিরে যান",
+    "Your friendly neighborhood bazaar, verified.": "আপনার বিশ্বস্ত স্থানীয় বাজার, যাচাইকৃত।",
+    "Overview": "সংক্ষিপ্ত চিত্র",
+    "My Orders": "আমার অর্ডার",
+    "Order Details": "অর্ডারের বিবরণ",
+    "Wishlist": "পছন্দের তালিকা",
+    "Become a Seller": "বিক্রেতা হন",
+    "My Listings": "আমার বিজ্ঞাপন",
+    "Create Listing": "নতুন বিজ্ঞাপন",
+    "Create New Listing": "নতুন বিজ্ঞাপন তৈরি করুন",
+    "My Sales": "আমার বিক্রি",
+    "Manage Sellers": "বিক্রেতা ব্যবস্থাপনা",
+    "Manage Listings": "বিজ্ঞাপন ব্যবস্থাপনা",
+    "Manage Users": "ব্যবহারকারী ব্যবস্থাপনা",
+    "Manage Categories": "ক্যাটাগরি ব্যবস্থাপনা",
+    "Orders & Transactions": "অর্ডার ও লেনদেন",
+    "Manage Reviews": "রিভিউ ব্যবস্থাপনা",
+    "Admin Overview": "অ্যাডমিন সারসংক্ষেপ",
+    "Seller Overview": "বিক্রেতা সারসংক্ষেপ",
+    "Buyer Overview": "ক্রেতা সারসংক্ষেপ",
+    "Needs Attention": "মনোযোগ প্রয়োজন",
+    "Most Popular Categories": "জনপ্রিয় ক্যাটাগরি",
+    "Monthly Orders & Listings Trend": "মাসিক অর্ডার ও বিজ্ঞাপনের ধারা",
+    "Monthly Revenue (৳)": "মাসিক আয় (৳)",
+    "Listing Status": "বিজ্ঞাপনের অবস্থা",
+    "Total Users": "মোট ব্যবহারকারী",
+    "Sellers": "বিক্রেতা",
+    "Listings": "বিজ্ঞাপন",
+    "Total Orders": "মোট অর্ডার",
+    "Total Revenue": "মোট আয়",
+    "Total Listings": "মোট বিজ্ঞাপন",
+    "Orders Received": "প্রাপ্ত অর্ডার",
+    "Pending Shipments": "বাকি ডেলিভারি",
+    "Pending Seller Applications": "অপেক্ষমান বিক্রেতা আবেদন",
+    "Pending Listing Approvals": "অপেক্ষমান বিজ্ঞাপন অনুমোদন",
+    "Open Refund Requests": "খোলা রিফান্ড অনুরোধ",
+    "Approve": "অনুমোদন",
+    "Approved": "অনুমোদিত",
+    "Reject": "বাতিল",
+    "Rejected": "বাতিলকৃত",
+    "Feature": "ফিচার করুন",
+    "Featured": "ফিচার্ড",
+    "Remove": "মুছুন",
+    "Edit": "সম্পাদনা",
+    "Delete": "মুছে ফেলুন",
+    "Mark as Shipped": "পাঠানো হয়েছে",
+    "Shipped": "পাঠানো হয়েছে",
+    "Submit for Review": "পর্যালোচনার জন্য জমা দিন",
+    "Shipping Details": "ডেলিভারি তথ্য",
+    "Full name": "পুরো নাম",
+    "Phone number": "ফোন নম্বর",
+    "Checkout": "চেকআউট",
+    "Success": "সফল",
+    "Failed": "ব্যর্থ",
+    "Cancelled": "বাতিল",
+    "ReHaat Assistant": "ReHaat অ্যাসিস্ট্যান্ট",
+    "AI shopping assistant": "এআই শপিং সহায়ক",
+    "Subscribe": "সাবস্ক্রাইব",
+    "Search phones, desks, bikes...": "ফোন, ডেস্ক, বাইক খুঁজুন...",
+    "Search phones, furniture, bikes...": "ফোন, আসবাবপত্র, বাইক খুঁজুন...",
+    "Search title or description...": "শিরোনাম বা বিবরণ খুঁজুন...",
+    "Search my listings...": "আমার বিজ্ঞাপন খুঁজুন..."
+  };
+
+  function collectTextNodes(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        const tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'NOSCRIPT') {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (parent.closest('.material-symbols-outlined, [data-lang-toggle]')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      const raw = n.nodeValue;
+      const trimmed = raw.trim();
+      if (trimmed && Object.prototype.hasOwnProperty.call(DICT, trimmed)) {
+        n._enRaw = raw;
+        n._enKey = trimmed;
+        nodes.push(n);
+      }
+    }
+    return nodes;
+  }
+
+  let cachedNodes = null;
+
+  function applyLanguage(lang) {
+    if (!cachedNodes) cachedNodes = collectTextNodes(document.body);
+    document.documentElement.lang = lang;
+
+    cachedNodes.forEach(n => {
+      if (lang === 'bn') {
+        n.nodeValue = n._enRaw.replace(n._enKey, DICT[n._enKey]);
+      } else {
+        n.nodeValue = n._enRaw;
+      }
+    });
+
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+      if (!el.dataset.enPlaceholder) {
+        const ph = el.getAttribute('placeholder') || '';
+        if (Object.prototype.hasOwnProperty.call(DICT, ph)) {
+          el.dataset.enPlaceholder = ph;
+        }
+      }
+      if (el.dataset.enPlaceholder) {
+        el.setAttribute('placeholder', lang === 'bn' ? DICT[el.dataset.enPlaceholder] : el.dataset.enPlaceholder);
+      }
+    });
+
+    document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(lang === 'bn'));
+      const enSpan = btn.querySelector('.lang-pill-en');
+      const bnSpan = btn.querySelector('.lang-pill-bn');
+      if (enSpan && bnSpan) {
+        if (lang === 'bn') {
+          enSpan.classList.remove('bg-primary', 'text-on-primary');
+          enSpan.classList.add('text-on-surface-variant');
+          bnSpan.classList.add('bg-primary', 'text-on-primary');
+          bnSpan.classList.remove('text-on-surface-variant');
+        } else {
+          bnSpan.classList.remove('bg-primary', 'text-on-primary');
+          bnSpan.classList.add('text-on-surface-variant');
+          enSpan.classList.add('bg-primary', 'text-on-primary');
+          enSpan.classList.remove('text-on-surface-variant');
+        }
+      }
+    });
+  }
+
+  const saved = localStorage.getItem('bechedaw-lang') === 'bn' ? 'bn' : 'en';
+  if (saved === 'bn') applyLanguage('bn');
+
+  document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.lang === 'bn' ? 'en' : 'bn';
+      localStorage.setItem('bechedaw-lang', next);
+      applyLanguage(next);
+    });
+  });
+})();
+</script>
+
+
+</body></html>
