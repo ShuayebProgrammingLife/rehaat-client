@@ -117,6 +117,59 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* ===== ReHaat brand tokens (these override the shadcn defaults above) ===== */
+:root {
+  --radius: 0.75rem;
+  --background: #faf6ef;
+  --foreground: #1b1b18;
+  --card: #ffffff;
+  --card-foreground: #1b1b18;
+  --popover: #ffffff;
+  --popover-foreground: #1b1b18;
+  --primary: #0b5d4b;
+  --primary-foreground: #ffffff;
+  --secondary: #efe8da;
+  --secondary-foreground: #1b1b18;
+  --muted: #f1ebdd;
+  --muted-foreground: #6b675f;
+  --accent: #e3efe9;
+  --accent-foreground: #0b5d4b;
+  --destructive: #b91c1c;
+  --border: #e7e0d3;
+  --input: #9a917d;
+  --ring: #0b5d4b;
+  --cta: #c2410c;
+  --cta-foreground: #ffffff;
+  --success: #15803d;
+  --warning: #b45309;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+}
+
+@layer base {
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
