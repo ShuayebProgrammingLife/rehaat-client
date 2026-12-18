@@ -1,0 +1,99 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
+
+const input = "w-full rounded-lg border border-neutral-300 px-3 py-2";
+
+function passwordProblem(p: string) {
+  if (p.length < 6) return "Password must be at least 6 characters";
+  if (!/[A-Z]/.test(p)) return "Password needs an uppercase letter";
+  if (!/[a-z]/.test(p)) return "Password needs a lowercase letter";
+  return null;
+}
+
+export default function RegisterPage() {
+  const router = useRouter();
+  const [intent, setIntent] = useState<"buy" | "sell">("buy");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError(null);
+    const form = new FormData(e.currentTarget);
+    const name = String(form.get("name") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim();
+    const password = String(form.get("password") ?? "");
+
+    if (!name) return setError("Name is required");
+    const problem = passwordProblem(password);
+    if (problem) return setError(problem);
+
+    setLoading(true);
+    const { error } = await authClient.signUp.email({
+      name,
+      email,
+      password,
+      signupIntent: intent,
+    });
+    setLoading(false);
+
+    if (error) return setError(error.message ?? "Registration failed");
+    router.push("/me");
+  }
+
+  return (
+    <main className="mx-auto max-w-md p-8">
+      <h1 className="text-2xl font-semibold">Create your ReHaat account</h1>
+      <form onSubmit={onSubmit} className="mt-6 space-y-4">
+        <input name="name" placeholder="Full name" className={input} />
+        <input
+          name="email"
+          type="email"
+          placeholder="Email"
+          className={input}
+        />
+        <input
+          name="password"
+          type="password"
+          placeholder="Password"
+          className={input}
+        />
+
+        <div className="grid grid-cols-2 gap-3">
+          {(["buy", "sell"] as const).map((value) => (
+            <button
+              type="button"
+              key={value}
+              onClick={() => setIntent(value)}
+              className={`rounded-lg border p-3 text-left ${
+                intent === value
+                  ? "border-green-800 bg-green-50"
+                  : "border-neutral-300"
+              }`}
+            >
+              <div className="font-medium">
+                {value === "buy" ? "I want to Buy" : "I want to Sell"}
+              </div>
+              <div className="text-xs text-neutral-500">
+                {value === "buy"
+                  ? "Browse and purchase now"
+                  : "Needs admin approval to list"}
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {error && <p className="text-sm text-red-700">{error}</p>}
+        <button
+          disabled={loading}
+          className="w-full rounded-lg bg-green-800 py-2 text-white disabled:opacity-60"
+        >
+          {loading ? "Creating account..." : "Register"}
+        </button>
+      </form>
+    </main>
+  );
+}
