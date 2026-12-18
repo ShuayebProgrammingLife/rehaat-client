@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
+import { PasswordInput } from "@/components/password-input";
+
 const input = "w-full rounded-lg border border-neutral-300 px-3 py-2";
 
 function passwordProblem(p: string) {
@@ -55,11 +57,10 @@ export default function RegisterPage() {
           placeholder="Email"
           className={input}
         />
-        <input
+        <PasswordInput
           name="password"
-          type="password"
           placeholder="Password"
-          className={input}
+          autoComplete="new-password"
         />
 
         <div className="grid grid-cols-2 gap-3">
