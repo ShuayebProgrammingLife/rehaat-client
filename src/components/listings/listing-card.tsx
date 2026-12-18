@@ -14,6 +14,56 @@ const conditionStyles: Record<Condition, string> = {
   refurbished: "bg-slate-200 text-slate-800",
 };
 
+type ListingImage = {
+  src: string;
+  fit?: "contain";
+  credit?: {
+    href: string;
+    label: string;
+  };
+};
+
+const demoImageByTitle = new Map<string, ListingImage>([
+  ["iphone 12 128gb", { src: "/images/listing-iphone.jpg" }],
+  [
+    "canon eos 200d dslr with kit lens",
+    {
+      src: "/images/listing-camera.jpg",
+      credit: {
+        href: "https://commons.wikimedia.org/wiki/File:Canon_EOS_200D_-_02.jpg",
+        label: "DYVER · resized · CC BY-SA 4.0",
+      },
+    },
+  ],
+  ["three-seater fabric sofa", { src: "/images/listing-sofa.jpg" }],
+  ["yamaha fz-s v2", { src: "/images/listing-yamaha.jpg" }],
+  ["samsung galaxy a52 6/128", { src: "/images/listing-samsung.jpg" }],
+  ["dell latitude 7490 core i5", { src: "/images/listing-laptop.jpg" }],
+  ["sony wh-1000xm4 headphones", { src: "/images/listing-headphones.jpg" }],
+  [
+    "xiaomi redmi note 11 4/64",
+    {
+      src: "/images/listing-redmi.jpg",
+      fit: "contain",
+      credit: {
+        href: "https://commons.wikimedia.org/wiki/File:Redmi_Note_11_front.jpg",
+        label: "Maksdroider · resized · CC BY-SA 4.0",
+      },
+    },
+  ],
+]);
+
+function getListingImage(listing: ListingCardData): ListingImage | undefined {
+  const image = listing.images[0];
+  if (!image) {
+    return undefined;
+  }
+  if (!/^https:\/\/picsum\.photos\/seed\/rehaat-\d+\/800\/600$/.test(image)) {
+    return { src: image };
+  }
+  return demoImageByTitle.get(listing.title.toLowerCase());
+}
+
 export function ConditionBadge({ condition }: { condition: Condition }) {
   return (
     <span
@@ -25,35 +75,50 @@ export function ConditionBadge({ condition }: { condition: Condition }) {
 }
 
 export function ListingCard({ listing }: { listing: ListingCardData }) {
-  const image = listing.images[0];
+  const image = getListingImage(listing);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <Link
-        href={`/listings/${listing._id}`}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="relative block aspect-[4/3] overflow-hidden bg-muted"
-      >
-        {image ? (
-          <Image
-            src={image}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 25vw, 50vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center text-muted-foreground">
-            <ImageOff className="size-8" />
-          </div>
+      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+        <Link
+          href={`/listings/${listing._id}`}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="absolute inset-0 block"
+        >
+          {image ? (
+            <Image
+              src={image.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 25vw, 50vw"
+              className={`transition-transform duration-300 group-hover:scale-105 ${
+                image.fit === "contain" ? "object-contain" : "object-cover"
+              }`}
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-muted-foreground">
+              <ImageOff className="size-8" />
+            </div>
+          )}
+          {listing.isFeatured && (
+            <span className="absolute left-2 top-2 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+              Featured
+            </span>
+          )}
+        </Link>
+        {image?.credit && (
+          <a
+            href={image.credit.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Image resized for the listing card"
+            className="absolute bottom-1 right-1 z-10 rounded bg-black/70 px-1.5 py-0.5 text-[9px] leading-tight text-white"
+          >
+            {image.credit.label}
+          </a>
         )}
-        {listing.isFeatured && (
-          <span className="absolute left-2 top-2 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
-            Featured
-          </span>
-        )}
-      </Link>
+      </div>
 
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         <div className="flex items-center justify-between gap-2">

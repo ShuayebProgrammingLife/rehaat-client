@@ -1,13 +1,6 @@
 import Link from "next/link";
-import {
-  Armchair,
-  BadgeCheck,
-  Bike,
-  BookOpen,
-  Lock,
-  ShieldCheck,
-  Smartphone,
-} from "lucide-react";
+import Image from "next/image";
+import { BadgeCheck, Lock, ShieldCheck } from "lucide-react";
 import { SellCta } from "@/components/home/sell-cta";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
@@ -21,28 +14,24 @@ const trust = [
 // Decorative sample tiles. They are illustrations, not real listings.
 const tiles = [
   {
-    icon: Smartphone,
+    image: "/images/home-phone.jpg",
     name: "iPhone 12",
     price: "৳ 42,000",
-    tone: "bg-primary text-primary-foreground",
   },
   {
-    icon: Armchair,
-    name: "Wooden desk",
-    price: "৳ 4,500",
-    tone: "bg-secondary text-foreground",
+    image: "/images/home-chair.jpg",
+    name: "Wooden armchair",
+    price: "৳ 6,200",
   },
   {
-    icon: Bike,
-    name: "Yamaha FZ-S",
-    price: "৳ 1,85,000",
-    tone: "bg-accent text-foreground",
+    image: "/images/home-bicycle.jpg",
+    name: "Commuter bicycle",
+    price: "৳ 14,000",
   },
   {
-    icon: BookOpen,
-    name: "HSC guide set",
-    price: "৳ 1,800",
-    tone: "bg-[#f4dccd] text-foreground",
+    image: "/images/home-books.jpg",
+    name: "Hardcover books",
+    price: "৳ 950",
   },
 ];
 
@@ -86,17 +75,22 @@ export function Hero() {
 
       <Reveal delay={0.1} className="relative">
         <div className="grid grid-cols-2 gap-4" aria-hidden="true">
-          {tiles.map(({ icon: Icon, name, price, tone }, i) => (
+          {tiles.map(({ image, name, price }) => (
             <div
               key={name}
-              className={`flex min-h-44 flex-col justify-between rounded-2xl p-5 ${tone} ${
-                i % 2 === 1 ? "sm:mt-8" : ""
-              }`}
+              className="group relative aspect-[4/3] overflow-hidden rounded-2xl"
             >
-              <Icon className="size-12 opacity-90" strokeWidth={1.5} />
-              <div>
+              <Image
+                src={image}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 25vw, 45vw"
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
                 <p className="font-heading text-lg font-semibold">{name}</p>
-                <p className="mt-1 text-sm font-medium tabular-nums opacity-90">
+                <p className="mt-1 text-sm font-medium tabular-nums">
                   {price}
                 </p>
               </div>
