@@ -1,5 +1,58 @@
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001").replace(/\/$/, "");
 
+export type Condition = "new" | "like-new" | "used" | "refurbished";
+
+export type PageMeta = { page: number; limit: number; total: number; totalPages: number };
+
+export type ApiResponse<T> = {
+  success: boolean;
+  message: string;
+  data: T;
+  meta?: PageMeta & Record<string, unknown>;
+};
+
+export type ListingCardData = {
+  _id: string;
+  title: string;
+  shortDescription: string;
+  price: number;
+  condition: Condition;
+  location: string;
+  images: string[];
+  views: number;
+  isFeatured: boolean;
+  createdAt: string;
+  category?: { _id: string; name: string; slug: string };
+};
+
+export type CategoryData = {
+  _id: string;
+  name: string;
+  slug: string;
+  description: string;
+  image: string;
+  listingCount: number;
+};
+
+export class ApiError extends Error {
+  constructor(
+    public status: number,
+    message: string,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+export async function apiGet<T>(path: string, init?: RequestInit): Promise<ApiResponse<T>> {
+  const res = await fetch(`${API_URL}${path}`, { cache: "no-store", ...init });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new ApiError(res.status, body?.message ?? `Request failed (${res.status})`);
+  }
+  return body as ApiResponse<T>;
+}
+
 export type HealthResponse = {
   success: boolean;
   message: string;
