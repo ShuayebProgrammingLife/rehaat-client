@@ -6,9 +6,9 @@ import { authClient } from "@/lib/auth-client";
 
 const checks = [
   { label: "GET /me", path: "/api/v1/me" },
-  { label: "Buyer area (user or seller)", path: "/api/v1/dev/rbac/buyer" },
-  { label: "Approved seller area", path: "/api/v1/dev/rbac/seller" },
-  { label: "Admin area", path: "/api/v1/dev/rbac/admin" },
+  { label: "My listings (approved seller)", path: "/api/v1/seller/listings" },
+  { label: "All listings (admin)", path: "/api/v1/admin/listings" },
+  { label: "My notifications", path: "/api/v1/notifications" },
 ];
 
 export default function MePage() {
@@ -27,7 +27,15 @@ export default function MePage() {
       `HTTP ${res.status}\n${JSON.stringify(await res.json(), null, 2)}`,
     );
   }
-
+  
+  async function copyToken() {
+      const { data } = await authClient.token();
+      if (data) {
+        await navigator.clipboard.writeText(data.token);
+        setResult("JWT copied to clipboard. It is valid for 15 minutes.");
+      }
+  }
+  
   if (isPending) return <main className="p-8">Loading session...</main>;
   if (!session)
     return (
@@ -55,6 +63,15 @@ export default function MePage() {
             {c.label}
           </button>
         ))}
+
+        <button
+          onClick={copyToken}
+          className="rounded-lg border px-3 py-1.5 text-sm"
+        >
+          Copy JWT
+        </button>
+
+        
         <button
           onClick={() =>
             authClient.signOut().then(() => location.assign("/login"))
