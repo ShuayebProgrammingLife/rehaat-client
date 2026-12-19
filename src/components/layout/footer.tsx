@@ -65,6 +65,7 @@ const company = [
   { href: "/contact", label: "Contact" },
   { href: "/terms", label: "Terms of Service" },
   { href: "/privacy", label: "Privacy Policy" },
+  { href: "/credits", label: "Image Credits" },
 ];
 
 export function Footer() {
