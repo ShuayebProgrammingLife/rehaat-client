@@ -64,3 +64,10 @@ export async function getHealth(): Promise<HealthResponse> {
   if (!res.ok) throw new Error(`API responded with ${res.status}`);
   return res.json();
 }
+
+export type ListingFilterMeta = {
+  minPrice: number;
+  maxPrice: number;
+  locations: string[];
+  conditions: Condition[];
+};
