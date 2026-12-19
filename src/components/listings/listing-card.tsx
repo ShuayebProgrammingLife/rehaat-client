@@ -32,6 +32,10 @@ const demoImageByTitle = new Map<string, ListingImage>([
   ["samsung galaxy a52 6/128", { src: "/images/listing-samsung.jpg" }],
   ["dell latitude 7490 core i5", { src: "/images/listing-laptop.jpg" }],
   ["sony wh-1000xm4 headphones", { src: "/images/listing-headphones.jpg" }],
+  ["wooden study desk", { src: "/images/home-chair.jpg" }],
+  ["queen size bed frame with mattress", { src: "/images/listing-sofa.jpg" }],
+  ["steel wardrobe 3 door", { src: "/images/home-chair.jpg" }],
+  ["honda cb hornet 160r", { src: "/images/listing-yamaha.jpg" }],
   [
     "xiaomi redmi note 11 4/64",
     { src: "/images/listing-redmi.jpg", fit: "contain" },
