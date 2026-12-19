@@ -1,11 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ImageOff, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
+import { CategoryIcon } from "@/components/shared/category-icon";
 import { Button } from "@/components/ui/button";
 import type { Condition, ListingCardData } from "@/lib/api";
 import { CONDITION_LABELS, formatBDT } from "@/lib/format";
 
+// Home page: 4 columns across the full width.
 export const LISTING_GRID = "grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4";
+// Browse page: the filter sidebar takes space, so 3 columns.
+export const BROWSE_GRID = "grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3";
 
 const conditionStyles: Record<Condition, string> = {
   new: "bg-green-100 text-green-800",
@@ -17,24 +21,12 @@ const conditionStyles: Record<Condition, string> = {
 type ListingImage = {
   src: string;
   fit?: "contain";
-  credit?: {
-    href: string;
-    label: string;
-  };
 };
 
+// Temporary: maps the demo listings to local photos. Delete this map once sellers upload real images.
 const demoImageByTitle = new Map<string, ListingImage>([
   ["iphone 12 128gb", { src: "/images/listing-iphone.jpg" }],
-  [
-    "canon eos 200d dslr with kit lens",
-    {
-      src: "/images/listing-camera.jpg",
-      credit: {
-        href: "https://commons.wikimedia.org/wiki/File:Canon_EOS_200D_-_02.jpg",
-        label: "DYVER · resized · CC BY-SA 4.0",
-      },
-    },
-  ],
+  ["canon eos 200d dslr with kit lens", { src: "/images/listing-camera.jpg" }],
   ["three-seater fabric sofa", { src: "/images/listing-sofa.jpg" }],
   ["yamaha fz-s v2", { src: "/images/listing-yamaha.jpg" }],
   ["samsung galaxy a52 6/128", { src: "/images/listing-samsung.jpg" }],
@@ -42,14 +34,7 @@ const demoImageByTitle = new Map<string, ListingImage>([
   ["sony wh-1000xm4 headphones", { src: "/images/listing-headphones.jpg" }],
   [
     "xiaomi redmi note 11 4/64",
-    {
-      src: "/images/listing-redmi.jpg",
-      fit: "contain",
-      credit: {
-        href: "https://commons.wikimedia.org/wiki/File:Redmi_Note_11_front.jpg",
-        label: "Maksdroider · resized · CC BY-SA 4.0",
-      },
-    },
+    { src: "/images/listing-redmi.jpg", fit: "contain" },
   ],
 ]);
 
@@ -58,6 +43,7 @@ function getListingImage(listing: ListingCardData): ListingImage | undefined {
   if (!image) {
     return undefined;
   }
+  // Demo seed data used random placeholder photos that do not match the product.
   if (!/^https:\/\/picsum\.photos\/seed\/rehaat-\d+\/800\/600$/.test(image)) {
     return { src: image };
   }
@@ -79,46 +65,37 @@ export function ListingCard({ listing }: { listing: ListingCardData }) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-        <Link
-          href={`/listings/${listing._id}`}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="absolute inset-0 block"
-        >
-          {image ? (
-            <Image
-              src={image.src}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 25vw, 50vw"
-              className={`transition-transform duration-300 group-hover:scale-105 ${
-                image.fit === "contain" ? "object-contain" : "object-cover"
-              }`}
+      <Link
+        href={`/listings/${listing._id}`}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="relative block aspect-[4/3] overflow-hidden bg-muted"
+      >
+        {image ? (
+          <Image
+            src={image.src}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 25vw, 50vw"
+            className={`transition-transform duration-300 group-hover:scale-105 ${
+              image.fit === "contain" ? "object-contain" : "object-cover"
+            }`}
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center bg-accent text-primary">
+            <CategoryIcon
+              slug={listing.category?.slug}
+              className="size-12 opacity-70"
+              strokeWidth={1.5}
             />
-          ) : (
-            <div className="flex h-full items-center justify-center text-muted-foreground">
-              <ImageOff className="size-8" />
-            </div>
-          )}
-          {listing.isFeatured && (
-            <span className="absolute left-2 top-2 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
-              Featured
-            </span>
-          )}
-        </Link>
-        {image?.credit && (
-          <a
-            href={image.credit.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Image resized for the listing card"
-            className="absolute bottom-1 right-1 z-10 rounded bg-black/70 px-1.5 py-0.5 text-[9px] leading-tight text-white"
-          >
-            {image.credit.label}
-          </a>
+          </div>
         )}
-      </div>
+        {listing.isFeatured && (
+          <span className="absolute left-2 top-2 rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+            Featured
+          </span>
+        )}
+      </Link>
 
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
         <div className="flex items-center justify-between gap-2">
@@ -177,9 +154,15 @@ export function ListingCardSkeleton() {
   );
 }
 
-export function ListingGridSkeleton({ count = 8 }: { count?: number }) {
+export function ListingGridSkeleton({
+  count = 8,
+  className = LISTING_GRID,
+}: {
+  count?: number;
+  className?: string;
+}) {
   return (
-    <div className={LISTING_GRID} role="status" aria-label="Loading listings">
+    <div className={className} role="status" aria-label="Loading listings">
       {Array.from({ length: count }).map((_, i) => (
         <ListingCardSkeleton key={i} />
       ))}
