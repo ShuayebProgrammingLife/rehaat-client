@@ -36,7 +36,6 @@ export function ListingsToolbar({ filters, categories, meta }: Props) {
   const router = useRouter();
   const [, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState(filters.q);
   const count = activeFilterCount(filters);
 
   function go(next: Partial<ListingFilters>) {
@@ -52,7 +51,8 @@ export function ListingsToolbar({ filters, categories, meta }: Props) {
         className="relative flex-1"
         onSubmit={(e) => {
           e.preventDefault();
-          go({ q: query.trim() });
+          const query = new FormData(e.currentTarget).get("q");
+          go({ q: typeof query === "string" ? query.trim() : "" });
         }}
       >
         <Search
@@ -60,9 +60,10 @@ export function ListingsToolbar({ filters, categories, meta }: Props) {
           aria-hidden="true"
         />
         <Input
+          key={filters.q}
           type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          name="q"
+          defaultValue={filters.q}
           aria-label="Search listings by title or description"
           placeholder="Search by title or description"
           className="h-11 bg-card pl-9"
