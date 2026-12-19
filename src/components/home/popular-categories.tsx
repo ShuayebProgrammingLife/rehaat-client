@@ -2,6 +2,8 @@ import Link from "next/link";
 import { EmptyState, ErrorState } from "@/components/shared/empty-state";
 import { apiGet, type CategoryData } from "@/lib/api";
 
+import { CategoryIcon } from "@/components/shared/category-icon";
+
 const GRID = "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-6";
 
 export function CategoryGridSkeleton() {
