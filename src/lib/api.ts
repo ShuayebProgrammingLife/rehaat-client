@@ -71,3 +71,29 @@ export type ListingFilterMeta = {
   locations: string[];
   conditions: Condition[];
 };
+
+export type ListingDetail = {
+  _id: string;
+  title: string;
+  description: string;
+  images: string[];
+  price: number;
+  condition: Condition;
+  location: string;
+  sellerId: string;
+  status: "approved" | "sold";
+  isFeatured: boolean;
+  views: number;
+  createdAt: string;
+  updatedAt: string;
+  category: { _id: string; name: string; slug: string } | null;
+  seller: {
+    _id: string;
+    name: string;
+    image?: string | null;
+    businessName?: string | null;
+    createdAt?: string;
+  } | null;
+};
+
+export type CategoryDoc = Omit<CategoryData, "listingCount">;

@@ -125,3 +125,12 @@ export function activeFilterCount(filters: ListingFilters): number {
     (filters.minPrice !== undefined || filters.maxPrice !== undefined ? 1 : 0)
   );
 }
+
+// Browser URL for a category page. Only sort and page apply there.
+export function categoryHref(slug: string, options: { sort?: SortValue; page?: number } = {}): string {
+  const params = new URLSearchParams();
+  if (options.sort && options.sort !== "newest") params.set("sort", options.sort);
+  if (options.page && options.page > 1) params.set("page", String(options.page));
+  const query = params.toString();
+  return `/categories/${slug}${query ? `?${query}` : ""}`;
+}

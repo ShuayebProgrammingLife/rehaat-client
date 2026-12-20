@@ -12,3 +12,14 @@ export const CONDITION_LABELS: Record<Condition, string> = {
   used: "Used",
   refurbished: "Refurbished",
 };
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Dhaka",
+});
+
+export function formatDate(iso: string) {
+  return dateFormat.format(new Date(iso));
+}
