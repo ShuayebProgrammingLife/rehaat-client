@@ -22,13 +22,16 @@ export function Pagination({
   page,
   totalPages,
   filters,
+  hrefFor,
 }: {
   page: number;
   totalPages: number;
-  filters: ListingFilters;
+  filters?: ListingFilters;
+  hrefFor?: (page: number) => string;
 }) {
   if (totalPages <= 1) return null;
-  const href = (p: number) => listingsHref({ ...filters, page: p });
+  const href = (p: number) =>
+    hrefFor ? hrefFor(p) : listingsHref({ ...filters, page: p });
 
   return (
     <nav

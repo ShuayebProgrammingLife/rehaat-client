@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import type { Condition, ListingCardData } from "@/lib/api";
 import { CONDITION_LABELS, formatBDT } from "@/lib/format";
 
+import { getListingImage } from "@/lib/listing-images";
+
 // Home page: 4 columns across the full width.
 export const LISTING_GRID = "grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4";
 // Browse page: the filter sidebar takes space, so 3 columns.
@@ -17,42 +19,6 @@ const conditionStyles: Record<Condition, string> = {
   used: "bg-amber-100 text-amber-900",
   refurbished: "bg-slate-200 text-slate-800",
 };
-
-type ListingImage = {
-  src: string;
-  fit?: "contain";
-};
-
-// Temporary: maps the demo listings to local photos. Delete this map once sellers upload real images.
-const demoImageByTitle = new Map<string, ListingImage>([
-  ["iphone 12 128gb", { src: "/images/listing-iphone.jpg" }],
-  ["canon eos 200d dslr with kit lens", { src: "/images/listing-camera.jpg" }],
-  ["three-seater fabric sofa", { src: "/images/listing-sofa.jpg" }],
-  ["yamaha fz-s v2", { src: "/images/listing-yamaha.jpg" }],
-  ["samsung galaxy a52 6/128", { src: "/images/listing-samsung.jpg" }],
-  ["dell latitude 7490 core i5", { src: "/images/listing-laptop.jpg" }],
-  ["sony wh-1000xm4 headphones", { src: "/images/listing-headphones.jpg" }],
-  ["wooden study desk", { src: "/images/home-chair.jpg" }],
-  ["queen size bed frame with mattress", { src: "/images/listing-sofa.jpg" }],
-  ["steel wardrobe 3 door", { src: "/images/home-chair.jpg" }],
-  ["honda cb hornet 160r", { src: "/images/listing-yamaha.jpg" }],
-  [
-    "xiaomi redmi note 11 4/64",
-    { src: "/images/listing-redmi.jpg", fit: "contain" },
-  ],
-]);
-
-function getListingImage(listing: ListingCardData): ListingImage | undefined {
-  const image = listing.images[0];
-  if (!image) {
-    return undefined;
-  }
-  // Demo seed data used random placeholder photos that do not match the product.
-  if (!/^https:\/\/picsum\.photos\/seed\/rehaat-\d+\/800\/600$/.test(image)) {
-    return { src: image };
-  }
-  return demoImageByTitle.get(listing.title.toLowerCase());
-}
 
 export function ConditionBadge({ condition }: { condition: Condition }) {
   return (
