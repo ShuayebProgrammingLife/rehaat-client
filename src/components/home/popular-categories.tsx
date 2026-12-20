@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { CategoryIcon } from "@/components/shared/category-icon";
+import { CategoryCard } from "@/components/categories/category-card";
 import { EmptyState, ErrorState } from "@/components/shared/empty-state";
 import { apiGet, type CategoryData } from "@/lib/api";
 
@@ -39,24 +38,7 @@ export async function PopularCategories() {
   return (
     <div className={GRID}>
       {categories.map((category) => (
-        <Link
-          key={category._id}
-          href={`/categories/${category.slug}`}
-          className="group flex h-full flex-col items-center gap-3 rounded-xl border bg-card p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <span className="flex size-14 items-center justify-center rounded-full bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-            <CategoryIcon
-              slug={category.slug}
-              className="size-7"
-              aria-hidden="true"
-            />
-          </span>
-          <span className="font-semibold">{category.name}</span>
-          <span className="text-sm text-muted-foreground">
-            {category.listingCount}{" "}
-            {category.listingCount === 1 ? "listing" : "listings"}
-          </span>
-        </Link>
+        <CategoryCard key={category._id} category={category} />
       ))}
     </div>
   );
