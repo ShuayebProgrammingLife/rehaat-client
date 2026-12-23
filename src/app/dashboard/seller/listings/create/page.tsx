@@ -1,12 +1,14 @@
-import { DashboardPlaceholder } from "@/components/dashboard/dashboard-placeholder";
+import { PageHeader } from "@/components/dashboard/page-header";
+import { ListingForm } from "@/components/seller/listing-form";
 
 export default function CreateListingPage() {
   return (
-    <DashboardPlaceholder
-      title="Create Listing"
-      description="Submit a new product listing for administrator moderation."
-      emptyTitle="Listing form coming next"
-      emptyDescription="Title, description, category, condition, price, location, and image upload will live here."
-    />
+    <div className="mx-auto max-w-3xl space-y-6">
+      <PageHeader
+        title="Create Listing"
+        description="Submit a new pre-owned item for administrator approval."
+      />
+      <ListingForm />
+    </div>
   );
 }
