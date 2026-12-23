@@ -15,6 +15,7 @@ import { Logo, LogoMark } from "@/components/brand/logo";
 import { NotificationBell } from "@/components/dashboard/notification-bell";
 import { SidebarIcon } from "@/components/dashboard/sidebar-icon";
 import { StatusBadge } from "@/components/dashboard/status-badge";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -324,6 +325,7 @@ export function DashboardShell({
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            <ThemeToggle />
             <NotificationBell />
 
             <DropdownMenu>

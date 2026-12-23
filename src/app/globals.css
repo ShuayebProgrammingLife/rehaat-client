@@ -144,6 +144,31 @@
   --warning: #b45309;
 }
 
+.dark {
+  --background: #121413;
+  --foreground: #f3efe6;
+  --card: #1a1e1c;
+  --card-foreground: #f3efe6;
+  --popover: #1a1e1c;
+  --popover-foreground: #f3efe6;
+  --primary: #2fa384;
+  --primary-foreground: #0b1915;
+  --secondary: #252a27;
+  --secondary-foreground: #f3efe6;
+  --muted: #232825;
+  --muted-foreground: #a8a39a;
+  --accent: #1d352e;
+  --accent-foreground: #7ee0c3;
+  --destructive: #ef4444;
+  --border: #2c332f;
+  --input: #4a524d;
+  --ring: #2fa384;
+  --cta: #ea580c;
+  --cta-foreground: #ffffff;
+  --success: #22c55e;
+  --warning: #f59e0b;
+}
+
 @theme inline {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
