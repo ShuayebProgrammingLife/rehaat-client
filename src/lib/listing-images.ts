@@ -12,6 +12,10 @@ const demoImageByTitle = new Map<string, ListingImage>([
   ["dell latitude 7490 core i5", { src: "/images/listing-laptop.jpg" }],
   ["sony wh-1000xm4 headphones", { src: "/images/listing-headphones.jpg" }],
   ["xiaomi redmi note 11 4/64", { src: "/images/listing-redmi.jpg", fit: "contain" }],
+  ["giant atx 830 mountain bicycle", { src: "/images/home-bicycle.jpg" }],
+  ["hsc physics and chemistry guide set", { src: "/images/home-books.jpg" }],
+  ["introduction to algorithms 3rd edition", { src: "/images/home-books.jpg" }],
+  ["bangla novel collection, 10 books", { src: "/images/home-books.jpg" }],
 ]);
 
 const DEMO_PLACEHOLDER = /^https:\/\/picsum\.photos\/seed\/rehaat-\d+\/800\/600$/;
@@ -20,7 +24,7 @@ export function getListingImages(listing: { title: string; images: string[] }): 
   return listing.images.filter(Boolean).flatMap((src) => {
     if (!DEMO_PLACEHOLDER.test(src)) return [{ src }];
     const demo = demoImageByTitle.get(listing.title.toLowerCase());
-    return demo ? [demo] : [{ src }];
+    return demo ? [demo] : [];
   });
 }
 
