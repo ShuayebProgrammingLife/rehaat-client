@@ -58,6 +58,7 @@ export const DASHBOARD_NAV: Record<DashboardRole, DashboardNavItem[]> = {
     { href: "/dashboard/user/orders", label: "My Orders", icon: "shopping-bag" },
     { href: "/dashboard/user/reviews", label: "My Reviews", icon: "star" },
     { href: "/dashboard/user/wishlist", label: "Wishlist", icon: "heart" },
+    { href: "/dashboard/messages", label: "Messages", icon: "message-square" },
     { href: "/dashboard/user/become-seller", label: "Become a Seller", icon: "store" },
     { href: "/dashboard/user/profile", label: "Profile", icon: "user" },
   ],
@@ -67,6 +68,7 @@ export const DASHBOARD_NAV: Record<DashboardRole, DashboardNavItem[]> = {
     { href: "/dashboard/seller/listings/create", label: "Create Listing", icon: "plus-square" },
     { href: "/dashboard/seller/sales", label: "My Sales", icon: "receipt" },
     { href: "/dashboard/seller/purchases", label: "My Purchases", icon: "shopping-bag" },
+    { href: "/dashboard/messages", label: "Messages", icon: "message-square" },
     { href: "/dashboard/seller/profile", label: "Profile", icon: "user" },
   ],
   admin: [

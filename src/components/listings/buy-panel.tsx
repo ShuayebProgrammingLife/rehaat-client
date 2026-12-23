@@ -65,8 +65,15 @@ export function BuyPanel({ listingId, sellerId, sold }: Props) {
   }
 
   return (
-    <Button asChild variant="cta" size="lg" className="h-12 w-full">
-      <Link href={`/checkout/${listingId}`}>Buy Now</Link>
-    </Button>
+    <div className="space-y-2">
+      <Button asChild variant="cta" size="lg" className="h-12 w-full">
+        <Link href={`/checkout/${listingId}`}>Buy Now</Link>
+      </Button>
+      <Button asChild variant="outline" className="w-full">
+        <Link href={`/dashboard/messages?listing=${encodeURIComponent(listingId)}&to=${encodeURIComponent(sellerId)}`}>
+          Message Seller
+        </Link>
+      </Button>
+    </div>
   );
 }
