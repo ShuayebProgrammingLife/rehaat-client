@@ -1,3 +1,4 @@
+import { ReHaatAssistant } from "@/components/assistant/rehaat-assistant";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 
@@ -9,6 +10,7 @@ export default function PublicLayout({
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      <ReHaatAssistant />
     </div>
   );
 }
