@@ -92,7 +92,9 @@ export type ListingDetail = {
     name: string;
     image?: string | null;
     businessName?: string | null;
+    sellerStatus?: string | null;
     createdAt?: string;
+    rating?: { average: number; count: number };
   } | null;
 };
 

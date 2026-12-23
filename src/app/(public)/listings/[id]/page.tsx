@@ -6,11 +6,13 @@ import { BuyPanel } from "@/components/listings/buy-panel";
 import { CopyLinkButton } from "@/components/listings/copy-link-button";
 import { ListingGallery } from "@/components/listings/listing-gallery";
 import { ListingGridSkeleton } from "@/components/listings/listing-card";
+import { ListingReviews } from "@/components/listings/listing-reviews";
 import { ListingSummary } from "@/components/listings/listing-summary";
 import { SellerCard } from "@/components/listings/seller-card";
 import { SimilarListings } from "@/components/listings/similar-listings";
+import { WishlistButton } from "@/components/listings/wishlist-button";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import { EmptyState, ErrorState } from "@/components/shared/empty-state";
+import { ErrorState } from "@/components/shared/empty-state";
 import { ApiError, apiGet, type ListingDetail } from "@/lib/api";
 import { CONDITION_LABELS, formatDate } from "@/lib/format";
 import { getListingImages } from "@/lib/listing-images";
@@ -124,6 +126,7 @@ export default async function ListingDetailsPage({
               sellerId={listing.sellerId}
               sold={sold}
             />
+            {!sold && <WishlistButton listingId={listing._id} />}
             <CopyLinkButton />
             <p className="flex gap-2 text-sm text-muted-foreground">
               <ShieldCheck
@@ -168,10 +171,7 @@ export default async function ListingDetailsPage({
           <h2 id="reviews-heading" className="mb-3 text-xl font-semibold">
             Reviews
           </h2>
-          <EmptyState
-            title="No reviews yet"
-            description="Buyers can review a seller after their order has been delivered."
-          />
+          <ListingReviews listingId={listing._id} />
         </section>
       </div>
 

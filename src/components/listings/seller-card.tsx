@@ -44,13 +44,17 @@ export function SellerCard({ seller }: { seller: ListingDetail["seller"] }) {
       </div>
 
       <ul className="mt-4 space-y-2 text-sm">
-        <li className="flex items-center gap-2 font-medium text-success">
-          <BadgeCheck className="size-4" aria-hidden="true" />
-          Verified seller
-        </li>
+        {seller.sellerStatus === "approved" && (
+          <li className="flex items-center gap-2 font-medium text-success">
+            <BadgeCheck className="size-4" aria-hidden="true" />
+            Verified seller
+          </li>
+        )}
         <li className="flex items-center gap-2 text-muted-foreground">
-          <Star className="size-4" aria-hidden="true" />
-          No reviews yet
+          <Star className="size-4 text-amber-500" aria-hidden="true" />
+          {seller.rating && seller.rating.count > 0
+            ? `${seller.rating.average} (${seller.rating.count} ${seller.rating.count === 1 ? "review" : "reviews"})`
+            : "No reviews yet"}
         </li>
         {memberSince && (
           <li className="text-muted-foreground">Member since {memberSince}</li>
