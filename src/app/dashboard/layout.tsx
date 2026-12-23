@@ -10,7 +10,7 @@ export default async function DashboardLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) {
-    redirect("/login?next=/dashboard/user");
+    redirect("/login");
   }
 
   return (
