@@ -6,7 +6,7 @@ import { authClient } from "@/lib/auth-client";
 import { safeNextPath } from "@/lib/dashboard-nav";
 import { PasswordInput } from "@/components/password-input";
 
-const input = "w-full rounded-lg border border-neutral-300 px-3 py-2";
+const input = "w-full rounded-lg border border-input bg-background px-3 py-2 text-foreground";
 
 function LoginForm() {
   const router = useRouter();

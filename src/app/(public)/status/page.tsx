@@ -20,7 +20,7 @@ export default function StatusPage() {
   return (
     <main className="mx-auto max-w-xl p-8">
       <h1 className="text-2xl font-semibold">ReHaat system status</h1>
-      <p className="mt-1 text-sm text-neutral-500">API: {API_URL}</p>
+      <p className="mt-1 text-sm text-muted-foreground">API: {API_URL}</p>
 
       <div className="mt-6 rounded-lg border p-4">
         {state.kind === "loading" && <p>Checking API...</p>}

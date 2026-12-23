@@ -6,7 +6,7 @@ import { authClient } from "@/lib/auth-client";
 import { safeNextPath } from "@/lib/dashboard-nav";
 import { PasswordInput } from "@/components/password-input";
 
-const input = "w-full rounded-lg border border-neutral-300 px-3 py-2";
+const input = "w-full rounded-lg border border-input bg-background px-3 py-2 text-foreground";
 
 function passwordProblem(p: string) {
   if (p.length < 6) return "Password must be at least 6 characters";
@@ -71,16 +71,16 @@ function RegisterPageForm() {
             type="button"
             key={value}
             onClick={() => setIntent(value)}
-            className={`rounded-lg border p-3 text-left ${
+            className={`rounded-lg border p-3 text-left transition-colors ${
               intent === value
-                ? "border-green-800 bg-green-50"
-                : "border-neutral-300"
+                ? "border-primary bg-accent text-accent-foreground"
+                : "border-input bg-card hover:bg-muted"
             }`}
           >
             <div className="font-medium">
               {value === "buy" ? "I want to Buy" : "I want to Sell"}
             </div>
-            <div className="text-xs text-neutral-500">
+            <div className="text-xs text-muted-foreground">
               {value === "buy"
                 ? "Browse and purchase now"
                 : "Needs admin approval to list"}

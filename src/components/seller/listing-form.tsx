@@ -115,7 +115,7 @@ export function ListingForm({ initial }: { initial?: ListingFormInitial }) {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-xl border bg-card p-6">
       {isEdit && initial?.status === "approved" && (
-        <div className="rounded-lg border border-warning/30 bg-amber-50 p-3 text-sm text-amber-900">
+        <div className="rounded-lg border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
           Saving changes will send this approved listing back to pending review before it is visible again.
         </div>
       )}
