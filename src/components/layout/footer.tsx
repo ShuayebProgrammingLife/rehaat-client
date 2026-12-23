@@ -83,11 +83,11 @@ function GmailIcon() {
 
 // Replace these placeholder URLs with your own profile links.
 const SOCIAL_LINKS = {
-  facebook: "https://facebook.com",
-  x: "https://x.com",
-  github: "https://github.com",
-  linkedin: "https://linkedin.com",
-  gmail: "mailto:hello@rehaat.com",
+  facebook: "https://www.facebook.com/shuayeb.hossain.2024",
+  x: "https://x.com/ShuayebHossain1",
+  github: "https://github.com/ShuayebProgrammingLife",
+  linkedin: "https://www.linkedin.com/in/shuayeb-hossain-dev",
+  gmail: "mailto:shuayebhossaineng@gmail.com",
 };
 
 const marketplace = [
@@ -199,8 +199,8 @@ export function Footer() {
             <address className="text-sm not-italic text-muted-foreground">
               Dhaka, Bangladesh
               <br />
-              <a href="mailto:hello@rehaat.com" className="hover:text-primary">
-                hello@rehaat.com
+              <a href="mailto:shuayebhossaineng@gmail.com" className="hover:text-primary">
+                shuayebhossaineng@gmail.com
               </a>
             </address>
             <NewsletterForm />
