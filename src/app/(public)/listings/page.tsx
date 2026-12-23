@@ -170,7 +170,6 @@ export default async function ListingsPage({
 
         <div className="min-w-0">
           <ListingsToolbar
-            key={key}
             filters={filters}
             categories={categories}
             meta={meta}
