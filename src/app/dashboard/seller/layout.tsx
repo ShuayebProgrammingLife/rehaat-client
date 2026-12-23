@@ -1,7 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { StatusBadge } from "@/components/dashboard/status-badge";
-import { PageHeader } from "@/components/dashboard/page-header";
+import { BecomeSellerPanel } from "@/components/dashboard/become-seller-panel";
 import { auth } from "@/lib/auth";
 
 export default async function SellerDashboardLayout({
@@ -13,24 +12,15 @@ export default async function SellerDashboardLayout({
 
   const status = session.user.sellerStatus ?? "pending";
   if (status !== "approved") {
-    const isRejected = status === "rejected";
     return (
-      <div className="mx-auto max-w-2xl space-y-6">
-        <PageHeader
-          title="Seller Application Status"
-          description={
-            isRejected
-              ? "Your seller application was not approved."
-              : "Your seller account is waiting for administrator approval."
-          }
-          actions={<StatusBadge status={status} />}
-        />
-        <div className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">
-          {isRejected
-            ? "You can still browse and buy items on ReHaat. Contact support if you believe this was a mistake."
-            : "Once an administrator approves your account, you will gain full access to listing creation and sales management."}
-        </div>
-      </div>
+      <BecomeSellerPanel
+        title="Seller Application Status"
+        description={
+          status === "rejected"
+            ? "Your seller application was rejected. Review the reason below and reapply when ready."
+            : "Your seller account needs administrator approval before you can create listings."
+        }
+      />
     );
   }
 
