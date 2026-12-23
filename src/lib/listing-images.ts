@@ -25,7 +25,7 @@ const demoImageByTitle = new Map<string, ListingImage>([
   ["nike air max sneakers size 42", { src: "/images/Nike Air Max Sneakers Size 42.webp" }],
   ["formal panjabi set", { src: "/images/Formal Panjabi Set.jpeg" }],
   ["walton 220l refrigerator", { src: "/images/Walton 220L Refrigerator.jpeg" }],
-  ["vision rice cooker 2.8l", { src: "/images/Vision Rice Cooker 2.8L" }],
+  ["vision rice cooker 2.8l", { src: "/images/Vision Rice Cooker 2.8L.webp" }],
   ["panasonic microwave oven 25l", { src: "/images/Panasonic Microwave Oven 25L.webp" }],
   ["walton ceiling fan 56 inch", { src: "/images/Walton Ceiling Fan 56 inch.jpg" }],
 ]);
