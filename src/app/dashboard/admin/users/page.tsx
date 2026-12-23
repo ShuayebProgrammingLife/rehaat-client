@@ -8,8 +8,16 @@ import { DataTable, type DataTableColumn } from "@/components/dashboard/data-tab
 import { PageHeader } from "@/components/dashboard/page-header";
 import { StatusBadge } from "@/components/dashboard/status-badge";
 import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch, useApiMutation, useApiQuery } from "@/lib/api-client";
-import { formatDate } from "@/lib/format";
+import { formatBDT, formatDate } from "@/lib/format";
 
 type UserRow = {
   _id: string;
@@ -28,6 +36,15 @@ export default function AdminUsersPage() {
   const [page, setPage] = useState(1);
   const [banTarget, setBanTarget] = useState<UserRow | null>(null);
   const [promoteTarget, setPromoteTarget] = useState<UserRow | null>(null);
+  const [ordersUser, setOrdersUser] = useState<UserRow | null>(null);
+
+  const userOrdersQuery = useApiQuery<
+    Array<{ _id: string; amount: number; status: string; paymentStatus: string; snapshot: { title: string }; createdAt: string }>
+  >(
+    ["admin-user-orders", ordersUser?._id],
+    `/api/v1/admin/users/${encodeURIComponent(ordersUser?._id ?? "")}/orders?limit=20`,
+    { enabled: Boolean(ordersUser?._id) },
+  );
 
   const params = new URLSearchParams({ page: String(page), limit: "10" });
   if (q.trim()) params.set("q", q.trim());
@@ -109,6 +126,9 @@ export default function AdminUsersPage() {
           <span className="text-xs text-muted-foreground">Protected</span>
         ) : (
           <div className="flex flex-wrap justify-end gap-2">
+            <Button variant="outline" size="sm" onClick={() => setOrdersUser(row)}>
+              Orders
+            </Button>
             {row.role === "user" && (
               <Button variant="outline" size="sm" onClick={() => setPromoteTarget(row)}>
                 Promote to Seller
@@ -203,6 +223,46 @@ export default function AdminUsersPage() {
           promoteMutation.mutate(promoteTarget._id);
         }}
       />
+
+      <Sheet open={Boolean(ordersUser)} onOpenChange={(open) => !open && setOrdersUser(null)}>
+        <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-lg">
+          {ordersUser && (
+            <>
+              <SheetHeader>
+                <SheetTitle>{ordersUser.name}&apos;s Orders</SheetTitle>
+                <SheetDescription>{ordersUser.email}</SheetDescription>
+              </SheetHeader>
+              <div className="space-y-3 px-4 pb-6">
+                {userOrdersQuery.isLoading ? (
+                  <Skeleton className="h-24 w-full" />
+                ) : userOrdersQuery.isError ? (
+                  <p className="text-sm text-destructive">{userOrdersQuery.error.message}</p>
+                ) : (userOrdersQuery.data?.data ?? []).length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No orders found for this user.</p>
+                ) : (
+                  <ul className="space-y-2.5">
+                    {(userOrdersQuery.data?.data ?? []).map((order) => (
+                      <li key={order._id} className="rounded-lg border p-3 text-sm">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="truncate font-medium">{order.snapshot.title}</span>
+                          <span className="font-semibold tabular-nums">{formatBDT(order.amount)}</span>
+                        </div>
+                        <div className="mt-1.5 flex items-center justify-between gap-2">
+                          <span className="text-xs text-muted-foreground">{formatDate(order.createdAt)}</span>
+                          <div className="flex gap-1.5">
+                            <StatusBadge status={order.paymentStatus} />
+                            <StatusBadge status={order.status} />
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </>
+          )}
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }
