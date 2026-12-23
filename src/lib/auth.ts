@@ -3,6 +3,7 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
+import { ObjectId } from "mongodb";
 import { db, mongoClient } from "./mongodb";
 
 const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
@@ -60,6 +61,22 @@ export const auth = betterAuth({
             return { data: { ...user, role: "seller", sellerStatus: "pending" } };
           }
           return { data: { ...user, role: "user" } };
+        },
+      },
+    },
+    session: {
+      create: {
+        before: async (session) => {
+          const userId = session.userId;
+          const filter = ObjectId.isValid(userId)
+            ? { $or: [{ _id: new ObjectId(userId) }, { id: userId }] }
+            : { id: userId };
+          const user = await db.collection("users").findOne(filter, { projection: { isBanned: 1 } });
+          if (user?.isBanned) {
+            throw new APIError("FORBIDDEN", {
+              message: "This account has been banned. Please contact support.",
+            });
+          }
         },
       },
     },
